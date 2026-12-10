@@ -133,7 +133,7 @@ Cada lección incluye, según corresponda:
 - Referencias.
 - Navegación anterior y siguiente.
 
-También se han implementado demostraciones interactivas de binding, eventos, control de flujo, componentes, comunicación, Signals, formularios reactivos, routing, JSON y persistencia. Estas demos están aisladas cuando es necesario para no alterar accidentalmente los datos principales.
+También se han implementado once demostraciones interactivas: componentes, binding/eventos, control de flujo, comunicación, servicios, Signals, routing, formularios reactivos, JSON, persistencia y responsive/accesibilidad. Estas demos están aisladas cuando es necesario para no alterar accidentalmente los datos principales.
 
 El contenido educativo supera 5.000 palabras en los cuerpos de las lecciones, sin contar todos los ejemplos de código. La calidad pedagógica debe ser revisada por el estudiante antes de la entrega.
 
@@ -143,17 +143,9 @@ El contenido educativo supera 5.000 palabras en los cuerpos de las lecciones, si
 
 Se ha preparado una suite de pruebas con Vitest para reglas críticas del dominio: generación de series, identificadores únicos, asignación, prevención de doble asignación, venta, reversión, devolución, reasignación, bloqueo de operaciones inválidas, cálculo de métricas, serialización y reinicio.
 
-**Limitación verificable:** durante la generación de este paquete no fue posible instalar dependencias porque el acceso directo al registry público de npm no funcionaba y no se autorizó usar el mirror interno disponible. En consecuencia:
+La revisión posterior generó `package-lock.json`, verificó `npm ci`, ejecutó 20 pruebas Vitest y completó el build de producción. En navegador se comprobaron edición de campaña, vendedores, asignación, venta, reversión, devolución, reasignación, portal, historial y persistencia, sin errores de consola. El panel se revisó en cinco anchos y se generaron 14 capturas reales.
 
-- No se generó `package-lock.json`.
-- No se ejecutó `npm test`.
-- No se ejecutó `npm run build`.
-- No se generaron capturas reales.
-- No se verificó responsive ni navegación en ejecución.
-
-Se realizó una comprobación sintáctica estática de los ficheros TypeScript mediante el compilador disponible en el entorno de edición, sin detectar errores de sintaxis. Además, el motor de negocio fue transpilado de forma independiente y superó un smoke test de reglas críticas: generación de 600 décimos, asignación, bloqueo de operaciones inválidas, venta, reversión, devolución, reasignación, importes y serialización. Estas comprobaciones no sustituyen a la compilación Angular ni a la suite Vitest completa.
-
-El proyecto se ha preparado documentalmente para publicación posterior en GitHub Pages. Las URL finales son pendientes y se han representado mediante marcadores. La estrategia definitiva de rutas —hash routing o copia de `404.html`— deberá decidirse y verificarse durante la publicación.
+Para GitHub Pages se aplicó hash routing y un workflow que usa Node 22, pruebas y build bajo la subruta real. Las URL continúan como marcadores porque la publicación requiere autorización del estudiante.
 
 ---
 
@@ -167,9 +159,9 @@ La matriz completa de trazabilidad se encuentra en `RUBRIC_TRACEABILITY.md`. De 
 - **C4:** las explicaciones se conectan con código y demostraciones reales.
 - **C5:** se incluye documentación técnica, académica y de traspaso.
 
-No debe asignarse la máxima calificación de forma automática porque faltan validaciones ejecutables y revisión humana.
+No debe asignarse la máxima calificación de forma automática: permanecen la revisión humana, los datos personales, las URL reales y el PDF final.
 
-Se ha utilizado inteligencia artificial mediante Devin para diseñar la arquitectura, generar código, redactar contenido, implementar componentes, preparar pruebas y documentar el proyecto. El estudiante especificó el tema, restricciones, contexto y objetivos. La revisión posterior mediante ChatGPT u otras herramientas está prevista, pero **no se había realizado** al generar este borrador. La declaración detallada está en `AI_USAGE.md` y debe mantenerse de forma transparente.
+Se utilizó Devin para el desarrollo inicial y Codex para auditoría, corrección, pruebas, validación funcional, responsive, capturas y preparación de Pages. El estudiante especificó tema, restricciones, contexto y objetivos. La declaración detallada está en `AI_USAGE.md`.
 
 ---
 
@@ -179,7 +171,7 @@ El proyecto demuestra cómo Angular permite construir una aplicación frontend c
 
 Entre las ventajas observadas se encuentran la estructura clara, el tipado, la reutilización y el tooling integrado. Entre las limitaciones se encuentran la curva inicial de aprendizaje, la verbosidad de algunas configuraciones y la necesidad de comprender varios conceptos antes de obtener una aplicación completa.
 
-El resultado actual constituye una base amplia de trabajo, pero no debe presentarse como verificado hasta completar instalación, pruebas, compilación, revisión visual y publicación. Estas acciones quedan claramente documentadas para la siguiente fase.
+El resultado está verificado localmente como aplicación y tutorial. Quedan la publicación autorizada, la revisión personal del estudiante, las URL definitivas y la maquetación del PDF de un máximo de diez páginas.
 
 ### Referencias bibliográficas
 

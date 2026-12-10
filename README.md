@@ -8,51 +8,45 @@ Proyecto académico para la asignatura **Desarrollo de Aplicaciones en Red** del
 
 > **Aviso funcional:** proyecto académico. Datos simulados. No permite realizar compras reales de lotería ni operaciones económicas.
 
-## Estado importante de este paquete
+## Estado verificado
 
-Este paquete contiene el código fuente completo, datos ficticios, pruebas y documentación. Sin embargo, **no incluye `node_modules`, build de producción ni `package-lock.json` verificados** porque la red del entorno no permitía acceso directo a npm público y no se autorizó usar el mirror interno disponible.
-
-Por tanto, antes de validar o publicar el proyecto es imprescindible ejecutar en un equipo con acceso normal a npm:
+El proyecto dispone de lockfile reproducible y ha sido instalado, compilado y probado localmente. El 10 de diciembre de 2026 se verificaron `npm ci`, el build de producción, 20 pruebas del motor, los flujos principales de gestión, once demostraciones, persistencia, consola y cinco anchos responsive.
 
 ```bash
-npm install
 npm ci
 npm test
 npm run build
 ```
 
-`npm install` generará el `package-lock.json` inicial. Después debe revisarse y commitearse ese archivo para que `npm ci` sea reproducible. Consulta `KNOWN_ISSUES.md` y `HANDOVER.md` antes de continuar.
+Antes de entregar conviene repetir la validación con Node 22 LTS, indicado en `.nvmrc`. Consulta `TEST_REPORT.md`, `QA_REPORT.md` y `KNOWN_ISSUES.md`.
 
 ## Tecnologías
 
-- Angular `^19.2.14` (versión objetivo declarada en `package.json`, no instalada en este entorno).
-- Angular CLI `^19.2.15` (versión objetivo declarada).
-- TypeScript `~5.7.3` (versión objetivo declarada).
-- Node.js observado en el entorno de creación: `v20.18.1`.
-- npm observado en el entorno de creación: `10.8.2`.
-- Bootstrap `^5.3.3`.
-- Bootstrap Icons `^1.11.3`.
+- Angular Core `19.2.25` y CLI `19.2.27`.
+- TypeScript `5.7.3`.
+- Node.js recomendado: `22` LTS; validación local con `25.9.0` y aviso de no LTS.
+- npm `11.12.1`.
+- Bootstrap `5.3.9` y Bootstrap Icons `1.13.2`.
 - RxJS `~7.8.1`.
 - Zone.js `~0.15.0`.
-- Vitest `^2.1.9` para pruebas de reglas de negocio.
+- Vitest `4.1.12` para pruebas de reglas de negocio.
 
 Las versiones finales instaladas deben confirmarse después de generar `package-lock.json`.
 
 ## Prerrequisitos
 
-- Node.js 20.x compatible con Angular 19. Angular 19 acepta Node.js `^18.19.1`, `^20.11.1` o superior compatible; no obstante, conviene verificar la matriz oficial antes de actualizar.
-- npm 10.x.
+- Node.js 22 LTS.
+- npm incluido con Node.
 - Navegador moderno.
 - Acceso a npm o a un mirror autorizado por quien continúe el proyecto fuera de este entorno.
 
-## Instalación prevista
+## Instalación
 
 ```bash
-npm install
 npm ci
 ```
 
-La primera ejecución de `npm install` creará `package-lock.json`. No incluyas credenciales ni configuraciones de registry privadas en el proyecto. Si npm queda configurado globalmente en tu equipo con un mirror, revisa que el lockfile no incorpore URLs internas antes de compartirlo.
+`npm ci` reproduce exactamente `package-lock.json`. No incluyas credenciales ni configuraciones privadas.
 
 ## Ejecución local prevista
 
@@ -80,7 +74,7 @@ El resultado se generará en:
 dist/san-juan-loteria-angular/
 ```
 
-No está incluido en este ZIP porque no pudo generarse de forma verificada.
+El build se ha generado y verificado localmente; `dist/` no se versiona.
 
 ## Pruebas previstas
 

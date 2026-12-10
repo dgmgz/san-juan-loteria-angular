@@ -1,33 +1,24 @@
 # Matriz de trazabilidad de la rúbrica
 
-No se asigna una calificación automática de 10. La matriz muestra evidencias y carencias reales del paquete.
+No se garantiza una calificación. La tabla registra evidencias verificadas el 10 de diciembre de 2026.
 
-| Criterio | Evidencias implementadas | Ficheros/pantallas principales | Pruebas/evidencia | Estado y carencias |
-|---|---|---|---|---|
-| **C1. Desarrollo de las secciones del tutorial (3 puntos)** | 20 capítulos progresivos que cubren justificación, instalación, Hello World, utilización, funcionamiento, testing, despliegue y conclusiones. Incluyen objetivos, prerrequisitos, explicación conceptual, aplicación al proyecto, código, profundización, comprobación, errores y referencias. | `src/assets/data/tutorial/lessons.json`, `features/tutorial/lesson.component.ts`, `tutorial-index.component.ts` | Revisión estructural del JSON: 20 lecciones y más de 5.000 palabras de cuerpo educativo. Navegación no verificada por falta de build. | **Alto en contenido**, pero requiere validación real en navegador y revisión humana de estilo/precisión. |
-| **C2. Aplicación de ejemplo (2 puntos)** | Gestión de campaña, vendedores, series, asignaciones, ventas, devoluciones, reasignaciones, portal, historial, persistencia y reinicio. | `features/*`, `core/services/lottery-engine.ts`, `lottery-store.service.ts` | Suite Vitest preparada para reglas críticas. No ejecutada por dependencias ausentes. | **Funcional en diseño/código**, pendiente de verificación ejecutable. |
-| **C3. Alcance del tutorial (2 puntos)** | Cubre framework, lenguajes, prerrequisitos, instalación, ejecución, compilación, arquitectura, componentes, servicios, Signals, Router, formularios, JSON, persistencia, accesibilidad, testing, despliegue y comparación final. | Capítulos 1–20 del tutorial | Índice cargado desde JSON. Demos 1–10 implementadas en código. | **Amplio**, aunque algunos temas avanzados deben reforzarse tras probar la aplicación. |
-| **C4. Claridad de pasos y explicaciones (2 puntos)** | Progresión inicial → intermedio → avanzado. Ejemplos relacionados con el caso San Juan. Comandos concretos. Enlaces contextuales desde pantallas. Breadcrumbs, índice, anterior/siguiente, buscador y progreso. | `lessons.json`, `lesson.component.ts`, enlaces “¿Cómo funciona en Angular?” | Inspección de contenido. Pendiente verificación manual de todos los enlaces y botones. | **Buena base**, pendiente de revisión en ejecución. |
-| **C5. Documentación (1 punto)** | README, arquitectura, requisitos, trazabilidad, informe de pruebas, despliegue, uso de IA, incidencias, changelog, handover, estado JSON y memoria académica. | Raíz y `docs/academic/memoria-academica.md` | Documentos incluidos en ZIP. | **Completo como borrador**, con limitaciones honestas. Falta memoria PDF/DOCX y validación personal del estudiante. |
-
-## Trazabilidad funcional resumida
-
-| Requisito | Pantalla/lección | Componente/servicio | Prueba prevista |
+| Criterio | Evidencias reales | Ficheros y pantallas | Carencias |
 |---|---|---|---|
-| Indicadores dinámicos | Dashboard y capítulo Signals | `LotteryStoreService.metrics`, `calculateCampaignMetrics` | Cálculo de importes/porcentajes |
-| Alta validada de vendedor | Vendedores y capítulo formularios | `SellersComponent`, Reactive Forms | Validación y creación manual |
-| Asignación | Series | `assignTickets` | Asignación correcta y doble asignación |
-| Venta/reversión | Ventas, portal | `sellTicket`, `reverseSale` | Venta, bloqueo y reversión |
-| Devolución/reasignación | Devoluciones | `returnTicket`, `reassignTicket` | Devolución, trazabilidad y bloqueo vendido |
-| Persistencia | Toda la aplicación y capítulo LocalStorage | `effect`, `readPersistedState` | Serialización/deserialización y validación |
-| Tutorial navegable | Tutorial | `TutorialService`, `LessonComponent` | Revisión manual pendiente |
+| **C1. Secciones (3)** | 20 capítulos navegables: justificación, instalación, Hello World, uso, arquitectura, componentes, servicios, Signals, formularios, datos, persistencia, testing, despliegue y conclusiones. | `lessons.json`, índice y lecciones; 7.661 palabras aproximadas contando cadenas del JSON. | Revisión final de voz académica por el estudiante. |
+| **C2. Aplicación (2)** | Campaña, vendedores, series, asignación, venta, reversión, devolución, reasignación, portal, historial, métricas y persistencia probados de extremo a extremo. | `features/*`, `lottery-engine.ts`, `lottery-store.service.ts`, `QA_REPORT.md`. | No hay backend por decisión de alcance. |
+| **C3. Alcance (2)** | Progresión inicial–avanzada y once demos: componentes, binding/eventos, flujo, comunicación, servicios, Signals, routing, formularios, JSON, persistencia y responsive. | Capítulos 1–20 y `tutorial-demos.component.ts`. | Puede ampliarse, pero cubre el mínimo oficial. |
+| **C4. Claridad (2)** | Objetivos, prerrequisitos, código, explicación aplicada, comprobaciones, referencias, buscador, breadcrumbs, navegación y enlaces contextuales. | Tutorial y enlaces “¿Cómo funciona en Angular?”. | Validación personal de comprensión pendiente. |
+| **C5. Documentación (1)** | README, arquitectura, requisitos, auditoría, plan, QA, pruebas, despliegue, IA, capturas, memoria editable y continuidad. | Raíz, `docs/academic/` y 14 PNG reales. | Faltan nombre, URLs reales, reflexión personal y PDF final ≤10 páginas. |
 
-## Carencias que impiden autocalificar el máximo
+## Evidencia técnica transversal
 
-1. No existe `package-lock.json` verificado.
-2. No se ha podido compilar la aplicación.
-3. No se han ejecutado pruebas.
-4. No hay capturas reales.
-5. No se han verificado rutas, responsive ni accesibilidad en navegador.
-6. La memoria requiere personalización y validación del estudiante.
-7. El despliegue sigue pendiente por instrucción expresa.
+- `npm ci` reproducible.
+- Build de producción y build para subruta de Pages correctos.
+- Vitest 4.1.12: 20/20 pruebas.
+- Flujos completos y LocalStorage verificados sin errores de consola.
+- Responsive a 1440, 1280, 1024, 768 y 390 px sin overflow horizontal.
+- Hash routing y workflow de Pages preparados, todavía sin publicación.
+
+## Riesgos restantes
+
+Node local no LTS; auditoría WCAG automatizada y E2E independientes pendientes; vulnerabilidades heredadas de Angular 19 requieren migración mayor; publicación y memoria definitiva dependen de autorización y datos del estudiante.

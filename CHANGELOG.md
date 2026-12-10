@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — Validación funcional y preparación de entrega
+
+- Verificados todos los flujos de gestión, persistencia e historial en navegador.
+- Añadidas demos de servicios y responsive/accesibilidad; once demos enlazadas en total.
+- Añadidos hash routing, `.nvmrc` y workflow de GitHub Pages con Node 22.
+- Actualizado Vitest a 4.1.12 y ampliada la suite a 20 pruebas.
+- Validado responsive en cinco anchos y generadas 14 capturas reales.
+- Añadido `QA_REPORT.md` y actualizada la documentación de instalación y despliegue.
+
 ## 1.0.1 — Auditoría y primera validación local
 
 ### Corregido

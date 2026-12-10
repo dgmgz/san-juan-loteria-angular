@@ -12,29 +12,28 @@
     "typescript": "5.7.3",
     "bootstrap": "5.3.9",
     "bootstrapIcons": "1.13.2",
-    "vitest": "2.1.9"
+    "vitest": "4.1.12"
   },
   "packageLockStatus": "generated_and_npm_ci_verified",
   "buildStatus": "passed_production_build",
-  "testStatus": "passed_19_of_19",
-  "browserStatus": "ten_main_routes_loaded_without_error_alerts_or_console_errors; full_flows_pending",
+  "testStatus": "passed_20_of_20",
+  "browserStatus": "all_management_flows_persistence_history_and_eleven_demos_verified_without_console_errors",
   "tutorialStatus": {
     "lessons": 20,
     "jsonStringWordCountApproximate": 7661,
-    "interactiveDemoImplementation": "present; exhaustive_manual_validation_pending"
+    "interactiveDemos": 11,
+    "interactiveDemoImplementation": "verified_in_browser"
   },
   "securityStatus": {
     "secretScan": "no credentials or private keys found in initial scan",
-    "npmAudit": "53 findings: 1 low, 32 moderate, 15 high, 5 critical; controlled remediation pending"
+    "npmAudit": "49 findings after compatible remediation: 2 low, 29 moderate, 15 high, 3 critical; Angular major migration required for remaining fixes"
   },
   "pending": [
     "repeat_final_verification_on_node_22_lts",
-    "complete_functional_flows_and_persistence_validation",
-    "responsive_and_accessibility_validation",
+    "automated_wcag_audit",
     "end_to_end_tests",
     "real_screenshots",
     "dependency_security_remediation",
-    "github_pages_workflow_and_subpath_validation",
     "repository_publication_with_user_authorization",
     "academic_memory_personalization_and_final_pdf"
   ],

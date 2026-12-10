@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-El proyecto **no ha sido publicado**. No se ha creado repositorio remoto, no se ha ejecutado CI/CD y no se ha desplegado en GitHub Pages.
+El proyecto **no ha sido publicado** y no existe remoto. Está preparado con hash routing y `.github/workflows/pages.yml`; el build bajo `/san-juan-loteria-angular/` se verificó localmente.
 
 Marcadores pendientes:
 
@@ -59,17 +59,9 @@ La aplicación Angular debe generarse con un base href acorde. Ejemplo posterior
 ng build --configuration production --base-href /NOMBRE-DEL-REPOSITORIO/
 ```
 
-Angular Router usa URLs limpias. GitHub Pages no ofrece reescritura SPA completa. Hay dos estrategias:
+Angular Router usa `withHashLocation()`. GitHub Pages puede recargar cualquier pantalla porque la ruta queda después de `#` y el servidor solo recibe la URL raíz.
 
-### Opción recomendada para revisión rápida: hash routing
-
-Cambiar la configuración del router para usar `HashLocationStrategy` o `withHashLocation()` según la API exacta de Angular 19. Ventaja: recargar rutas internas funciona en hosting estático simple. Coste: las URLs incluyen `#`.
-
-### Alternativa: copia de `index.html` como `404.html`
-
-Tras compilar, copiar el `index.html` generado a `404.html` dentro del artefacto publicado. GitHub Pages servirá ese contenido en rutas desconocidas y Angular Router podrá resolverlas. Debe probarse cuidadosamente.
-
-La decisión final no se ha aplicado porque el despliegue no se ejecutó y debe ser validada por el siguiente asistente.
+La decisión ya está aplicada y validada localmente. El coste aceptado es que las URLs visibles contienen `#`.
 
 ## Publicación manual orientativa
 
@@ -99,9 +91,9 @@ Después, elegir una vía de publicación:
 2. Publicar el contenido del build en la raíz de la rama `gh-pages`.
 3. Activar GitHub Pages para esa rama.
 
-### Opción C: GitHub Actions
+### Opción recomendada: GitHub Actions
 
-Puede configurarse un workflow posteriormente. No se incluye una automatización ejecutada ni validada. Si se añade, debe usar versiones oficiales revisadas y permisos mínimos.
+El workflow incluido usa Node 22, `npm ci`, `npm test`, build con la subruta derivada del repositorio y las acciones oficiales de Pages. Tras crear el remoto con autorización, hacer push y seleccionar **GitHub Actions** como fuente de Pages.
 
 ## Verificación posterior obligatoria
 

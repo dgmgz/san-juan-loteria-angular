@@ -98,6 +98,7 @@ a:hover { color: var(--sj-burgundy); }
 .code-block-header { display:flex; justify-content:space-between; align-items:center; padding:.55rem .8rem; background:#0b231e; color:#d8c99a; font-size:.85rem; }
 .code-block pre { margin:0; padding:1rem; overflow:auto; font-size:.88rem; line-height:1.5; }
 .demo-panel { border: 1px solid #d6c997; background: #fffbea; border-radius: .75rem; padding: 1rem; }
+.responsive-demo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 .breadcrumb { --bs-breadcrumb-divider-color: #6c7b73; }
 
 .form-control:focus, .form-select:focus, .btn:focus-visible, a:focus-visible, button:focus-visible {
@@ -112,10 +113,12 @@ a:hover { color: var(--sj-burgundy); }
   .main-nav a { padding: .75rem; }
   .lesson-layout { grid-template-columns: 1fr; }
   .lesson-sidebar { position: static; max-height: none; }
+  .responsive-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 576px) {
   .app-main { padding-top: 1rem; }
   .ticket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .table-responsive { font-size: .9rem; }
+  .responsive-demo-grid { grid-template-columns: 1fr; }
 }

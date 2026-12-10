@@ -73,6 +73,20 @@ import { TicketCardComponent } from '../../shared/components/ticket-card.compone
           </div>
         </div>
       }
+      @case ('services') {
+        <div class="demo-panel">
+          <h3>Demo: servicio compartido e inyección</h3>
+          <p>Esta demo lee el mismo <code>LotteryStoreService</code> que utilizan el panel, ventas y portal. Al vender un décimo en la aplicación, estos valores cambian sin duplicar la lógica.</p>
+          @if (store.metrics(); as metrics) {
+            <div class="row g-2 text-center">
+              <div class="col-md-4"><div class="card-soft"><strong>{{ metrics.totalTickets }}</strong><div class="small">décimos en el servicio</div></div></div>
+              <div class="col-md-4"><div class="card-soft"><strong>{{ metrics.soldTickets }}</strong><div class="small">vendidos simulados</div></div></div>
+              <div class="col-md-4"><div class="card-soft"><strong>{{ metrics.soldAmount | currency:'EUR' }}</strong><div class="small">importe calculado</div></div></div>
+            </div>
+          }
+          <a routerLink="/ventas" class="btn btn-sm btn-sj-outline mt-3">Abrir ventas y comprobarlo</a>
+        </div>
+      }
       @case ('signals') {
         <div class="demo-panel">
           <h3>Demo: Signals con una serie de 10 décimos</h3>
@@ -130,6 +144,19 @@ import { TicketCardComponent } from '../../shared/components/ticket-card.compone
           <input id="persistent-text" class="form-control" [value]="persistentText()" (input)="persistentText.set(asInput($event).value)">
           <p class="small mt-2">Recarga el navegador: este texto se conservará porque la demo lo serializa en LocalStorage.</p>
           <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearPersistentDemo()">Borrar dato de la demo</button>
+        </div>
+      }
+      @case ('responsive') {
+        <div class="demo-panel">
+          <h3>Demo: diseño responsive y accesible</h3>
+          <p>Reduce el ancho de la ventana: la cuadrícula pasa de cuatro columnas a dos y después a una. Los elementos conservan orden de lectura, etiqueta y foco visible.</p>
+          <div class="responsive-demo-grid" aria-label="Ejemplo de cuadrícula responsive">
+            @for (label of ['Panel', 'Vendedores', 'Series', 'Tutorial']; track label) {
+              <div class="card-soft text-center"><i class="bi bi-layout-text-window" aria-hidden="true"></i><strong class="d-block">{{ label }}</strong></div>
+            }
+          </div>
+          <label class="form-label mt-3" for="responsive-demo-input">Control con etiqueta accesible</label>
+          <input id="responsive-demo-input" class="form-control" value="Navega hasta aquí con la tecla Tab" readonly>
         </div>
       }
       @default {

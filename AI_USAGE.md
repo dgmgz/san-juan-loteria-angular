@@ -73,7 +73,7 @@ El estudiante debe revisar antes de la entrega:
 
 ## Revisión posterior prevista
 
-Codex inició la revisión el 10 de diciembre de 2026. Creó el punto de restauración Git, instaló dependencias, generó el lockfile, corrigió errores de templates y del sembrado, y verificó `npm ci`, build, 19 pruebas y la carga de diez rutas sin errores de consola. Siguen pendientes los flujos E2E completos, responsive, accesibilidad, capturas, publicación y memoria definitiva.
+Codex revisó el proyecto el 10 de diciembre de 2026: creó el punto de restauración Git, instaló dependencias, generó el lockfile, corrigió templates y reglas, actualizó Vitest, amplió demos y pruebas, y verificó `npm ci`, build, 20 pruebas, todos los flujos principales, persistencia, historial, once demos, cinco anchos responsive y 14 capturas reales. También preparó hash routing y el workflow de Pages. Siguen pendientes la auditoría WCAG automatizada, E2E independiente, publicación autorizada y memoria definitiva.
 
 ## Compromiso de honestidad académica
 

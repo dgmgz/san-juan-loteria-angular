@@ -1,19 +1,10 @@
-# Capturas de pantalla
+# Capturas reales
 
-No se incluyen capturas reales en este paquete porque la aplicación no pudo ejecutarse: las dependencias npm no fueron instaladas y no existió build local verificado. No se han fabricado imágenes ficticias.
+Capturas generadas el 10 de diciembre de 2026 con Chrome headless sobre la aplicación local:
 
-Cuando el proyecto pueda ejecutarse, capturar como mínimo:
+- `inicio.png`, `dashboard.png`, `campana.png`, `vendedores.png`.
+- `series.png`, `ventas.png`, `devoluciones.png`, `portal.png`, `historial.png`.
+- `tutorial.png`, `componentes.png`, `signals.png`, `formularios.png`.
+- `mobile-dashboard.png` a 390 px.
 
-- Inicio.
-- Dashboard.
-- Gestión de vendedores.
-- Gestión de series.
-- Registro de ventas.
-- Portal del vendedor.
-- Índice del tutorial.
-- Lección de componentes.
-- Demostración de Signals.
-- Formulario reactivo.
-- Versión móvil.
-
-Guardar los archivos en esta carpeta y actualizar README, memoria y `PROJECT_STATUS.json`.
+Son evidencias reales de ejecución, no maquetas. Las capturas del despliegue deberán añadirse después de publicar con autorización.

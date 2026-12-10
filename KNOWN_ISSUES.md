@@ -3,10 +3,10 @@
 ## Críticas antes de continuar
 
 1. **Node no LTS.** El equipo usa Node 25.9.0; build y pruebas pasan, pero Angular CLI recomienda una línea LTS. Repetir con Node 22 antes de entregar.
-2. **Vulnerabilidades de toolchain.** `npm audit` informa 53 incidencias (1 baja, 32 moderadas, 15 altas y 5 críticas). No se aplicó `--force`; Angular 19 y Vitest 2 requieren una estrategia de actualización controlada.
-3. **Cobertura parcial.** 19 pruebas del motor pasan, pero faltan pruebas de componentes, formularios, persistencia real y E2E.
-4. **Validación de navegador parcial.** Las rutas principales cargan y la consola no muestra errores; faltan todos los flujos completos.
-5. **Capturas reales ausentes.** No se han fabricado capturas ficticias.
+2. **Vulnerabilidades heredadas.** Tras actualizar Vitest y aplicar fixes compatibles quedan 49 incidencias (2 bajas, 29 moderadas, 15 altas y 3 críticas), concentradas en Angular 19/CLI y su toolchain. Resolverlas exige migrar Angular 21, cambio mayor fuera de esta fase.
+3. **Cobertura parcial.** 20 pruebas del motor pasan y los flujos UI se validaron manualmente, pero faltan pruebas automatizadas de componentes y E2E.
+4. **Accesibilidad.** Foco, semántica y responsive fueron revisados; falta auditoría WCAG automatizada completa.
+5. **Publicación pendiente.** Workflow y hash routing están preparados, pero no existe remoto ni URL hasta autorización.
 
 ## Limitaciones funcionales
 

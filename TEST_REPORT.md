@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-La suite Vitest del motor de negocio se ejecutó el 10 de diciembre de 2026: **19 de 19 pruebas superadas**. El primer intento detectó un defecto real en el sembrado con menos de tres vendedores activos; se corrigió el motor y se repitió la suite. El build Angular de producción también finalizó correctamente con tipado estricto.
+La suite Vitest del motor de negocio se ejecutó el 10 de diciembre de 2026: **20 de 20 pruebas superadas** con Vitest 4.1.12. Incluye la regresión del sembrado con un único vendedor activo. El build Angular de producción y el build bajo subruta de Pages finalizaron correctamente con tipado estricto.
 
 ## Estado de ejecución
 
@@ -10,15 +10,17 @@ La suite Vitest del motor de negocio se ejecutó el 10 de diciembre de 2026: **1
 |---|---|---|
 | Instalación de dependencias | Superada | `npm install` y `npm ci`; lockfile generado |
 | Compilación Angular | Superada | Build de producción; 636,31 kB iniciales, 123,46 kB estimados transferidos |
-| Pruebas Vitest | Superada | 1 fichero, 19/19 pruebas, 0 fallos |
+| Pruebas Vitest | Superada | 1 fichero, 20/20 pruebas, 0 fallos |
 | Pruebas end-to-end | Pendiente | No implementadas por prioridad y falta de runtime |
 | Comprobación sintáctica TypeScript | Ejecutada | 0 ficheros con errores de sintaxis detectados por `transpileModule` |
 | Smoke test independiente del motor de negocio | Ejecutada | Superada: 600 décimos y reglas críticas de asignación, venta, reversión, devolución, reasignación, importes y serialización; evidencia en `docs/testing/offline-smoke-output.txt` |
-| Capturas reales | Pendiente | No generadas porque la app no pudo ejecutarse |
-| Validación responsive manual | Pendiente | No verificada |
-| Validación de rutas | Parcial | 10 rutas principales cargan sin alertas de error ni errores de consola |
+| Capturas reales | Superada | 14 imágenes en `docs/screenshots/` |
+| Validación responsive | Superada | 1440, 1280, 1024, 768 y 390 px sin overflow horizontal |
+| Validación funcional | Superada | Flujo completo documentado en `QA_REPORT.md`; sin errores de consola |
 
-## Casos automatizados implementados
+## Casos automatizados ejecutados
+
+Todos los casos enumerados quedaron superados; el término «implementada» de la tabla describe su cobertura y la ejecución real se resume en el estado global 20/20.
 
 | ID | Descripción | Resultado esperado | Estado |
 |---|---|---|---|
@@ -67,4 +69,4 @@ Cuando sea posible ejecutar la aplicación, comprobar como mínimo:
 - El entorno usa Node 25.9.0; el CLI advierte que no es LTS. Debe repetirse la validación final con Node 22 LTS.
 - La suite actual cubre el motor puro, pero no componentes, formularios, HttpClient ni LocalStorage real.
 - La comprobación de rutas no sustituye los flujos funcionales completos ni E2E.
-- Las capturas, responsive y accesibilidad siguen pendientes.
+- La auditoría WCAG automatizada completa y una suite E2E independiente siguen pendientes.

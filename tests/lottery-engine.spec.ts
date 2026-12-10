@@ -63,6 +63,13 @@ describe('generación de campaña', () => {
     expect(new Set(state.tickets.map((item) => item.id)).size).toBe(600);
     expect(validateStateConsistency(state)).toEqual([]);
   });
+
+  it('genera una demostración útil incluso con un único vendedor activo', () => {
+    const oneSeller = sellers.map((seller, index) => ({ ...seller, active: index === 0 }));
+    const state = seedDemonstrationState(campaign, oneSeller);
+    expect(state.tickets.some((ticket) => ticket.status === 'sold')).toBe(true);
+    expect(validateStateConsistency(state)).toEqual([]);
+  });
 });
 
 describe('asignación de décimos', () => {

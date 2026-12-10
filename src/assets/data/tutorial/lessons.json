@@ -787,7 +787,8 @@
         "url": "https://angular.dev/"
       }
     ],
-    "order": 11
+    "order": 11,
+    "demo": "services"
   },
   {
     "id": "lesson-12",
@@ -1223,7 +1224,8 @@
         "url": "https://developer.mozilla.org/es/docs/Web"
       }
     ],
-    "order": 17
+    "order": 17,
+    "demo": "responsive"
   },
   {
     "id": "lesson-18",
