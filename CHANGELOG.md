@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.1 — Auditoría y primera validación local
+
+### Corregido
+
+- Templates de dashboard e índice del tutorial incompatibles con el control de flujo de Angular 19.
+- Valores potencialmente nulos de pipes bajo `strictTemplates`.
+- Sembrado de demostración cuando existen uno o dos vendedores activos.
+- Imports y expresión redundantes del portal de vendedor.
+
+### Verificado
+
+- `npm install` y `npm ci`; `package-lock.json` generado.
+- Build de producción correcto.
+- Vitest: 19/19 pruebas superadas.
+- Diez rutas principales sin alertas de carga ni errores de consola.
+
+### Documentado
+
+- `INITIAL_AUDIT.md`, `AGENTS.md` y `PROJECT_PLAN.md`.
+- Riesgo de Node 25 no LTS y vulnerabilidades pendientes de mitigación controlada.
+
 ## 1.0.0 — Paquete inicial de traspaso
 
 ### Añadido

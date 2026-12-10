@@ -73,7 +73,7 @@ El estudiante debe revisar antes de la entrega:
 
 ## Revisión posterior prevista
 
-El encargo indica que otro asistente o herramienta —incluida posiblemente ChatGPT— revisará el ZIP, corregirá errores y gestionará publicación posterior. Esa revisión **todavía no se ha realizado** y no debe declararse como completada.
+Codex inició la revisión el 10 de diciembre de 2026. Creó el punto de restauración Git, instaló dependencias, generó el lockfile, corrigió errores de templates y del sembrado, y verificó `npm ci`, build, 19 pruebas y la carga de diez rutas sin errores de consola. Siguen pendientes los flujos E2E completos, responsive, accesibilidad, capturas, publicación y memoria definitiva.
 
 ## Compromiso de honestidad académica
 

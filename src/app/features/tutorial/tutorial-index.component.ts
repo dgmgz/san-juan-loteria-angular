@@ -27,11 +27,12 @@ import { ProgressBarComponent } from '../../shared/components/progress-bar.compo
 
       @if (tutorial.loading()) {
         <div class="section-card text-center py-5"><div class="spinner-border text-success" role="status"><span class="visually-hidden">Cargando tutorial</span></div></div>
-      } @else if (tutorial.error(); as error) {
-        <div class="alert alert-danger">{{ error }}</div>
       } @else {
-        @for (level of levels; track level) {
-          @if (lessonsByLevel(level).length > 0) {
+        @if (tutorial.error(); as error) {
+          <div class="alert alert-danger">{{ error }}</div>
+        } @else {
+          @for (level of levels; track level) {
+            @if (lessonsByLevel(level).length > 0) {
             <h2 class="h3 mt-4">Nivel {{ level }}</h2>
             <div class="row g-3">
               @for (lesson of lessonsByLevel(level); track lesson.id) {
@@ -49,10 +50,11 @@ import { ProgressBarComponent } from '../../shared/components/progress-bar.compo
                 </div>
               }
             </div>
+            }
           }
-        }
-        @if (filteredLessons().length === 0) {
-          <div class="alert alert-light border mt-3">No hay lecciones que coincidan con la búsqueda.</div>
+          @if (filteredLessons().length === 0) {
+            <div class="alert alert-light border mt-3">No hay lecciones que coincidan con la búsqueda.</div>
+          }
         }
       }
     </div>

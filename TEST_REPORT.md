@@ -2,23 +2,21 @@
 
 ## Resumen ejecutivo
 
-Se ha implementado una suite de pruebas automatizadas para el motor de negocio en `tests/lottery-engine.spec.ts`. **No se ha podido ejecutar** porque las dependencias npm no pudieron instalarse en el entorno de creación. La red no permitía acceso directo al registry público y no se autorizó utilizar el mirror interno disponible.
-
-Además, se realizó una comprobación sintáctica estática de los ficheros TypeScript mediante el compilador TypeScript disponible en el entorno de edición. Esa comprobación **no sustituye** a compilación Angular ni pruebas reales.
+La suite Vitest del motor de negocio se ejecutó el 10 de diciembre de 2026: **19 de 19 pruebas superadas**. El primer intento detectó un defecto real en el sembrado con menos de tres vendedores activos; se corrigió el motor y se repitió la suite. El build Angular de producción también finalizó correctamente con tipado estricto.
 
 ## Estado de ejecución
 
 | Tipo | Estado | Resultado |
 |---|---|---|
-| Instalación de dependencias | Pendiente | No ejecutada por restricción de red/autorización |
-| Compilación Angular | Pendiente | No ejecutada |
-| Pruebas Vitest | Pendiente | No ejecutadas |
+| Instalación de dependencias | Superada | `npm install` y `npm ci`; lockfile generado |
+| Compilación Angular | Superada | Build de producción; 636,31 kB iniciales, 123,46 kB estimados transferidos |
+| Pruebas Vitest | Superada | 1 fichero, 19/19 pruebas, 0 fallos |
 | Pruebas end-to-end | Pendiente | No implementadas por prioridad y falta de runtime |
 | Comprobación sintáctica TypeScript | Ejecutada | 0 ficheros con errores de sintaxis detectados por `transpileModule` |
 | Smoke test independiente del motor de negocio | Ejecutada | Superada: 600 décimos y reglas críticas de asignación, venta, reversión, devolución, reasignación, importes y serialización; evidencia en `docs/testing/offline-smoke-output.txt` |
 | Capturas reales | Pendiente | No generadas porque la app no pudo ejecutarse |
 | Validación responsive manual | Pendiente | No verificada |
-| Validación de rutas/botones | Pendiente | No verificada |
+| Validación de rutas | Parcial | 10 rutas principales cargan sin alertas de error ni errores de consola |
 
 ## Casos automatizados implementados
 
@@ -66,7 +64,7 @@ Cuando sea posible ejecutar la aplicación, comprobar como mínimo:
 
 ## Limitaciones
 
-- La comprobación sintáctica no resuelve imports de Angular ni valida templates.
-- No puede afirmarse que los tests pasan hasta ejecutar `npm test`.
-- No puede afirmarse que el build funciona hasta ejecutar `npm run build`.
-- Las capturas incluidas en el ZIP son inexistentes para no fabricar evidencias falsas.
+- El entorno usa Node 25.9.0; el CLI advierte que no es LTS. Debe repetirse la validación final con Node 22 LTS.
+- La suite actual cubre el motor puro, pero no componentes, formularios, HttpClient ni LocalStorage real.
+- La comprobación de rutas no sustituye los flujos funcionales completos ni E2E.
+- Las capturas, responsive y accesibilidad siguen pendientes.

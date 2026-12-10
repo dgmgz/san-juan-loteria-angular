@@ -1,66 +1,44 @@
 {
   "projectName": "san-juan-loteria-angular",
-  "angularVersion": "^19.2.14 (declared, not installed or verified)",
-  "angularCliVersion": "^19.2.15 (declared, not installed or verified)",
-  "nodeVersion": "v20.18.1 (observed in creation environment)",
-  "npmVersion": "10.8.2 (observed in creation environment)",
-  "typescriptVersion": "~5.7.3 (declared, not installed or verified)",
-  "bootstrapVersion": "^5.3.3 (declared, not installed or verified)",
-  "buildStatus": "not_run_dependencies_unavailable",
-  "testStatus": "not_run_dependencies_unavailable",
-  "packageLockStatus": "missing_not_generated",
-  "implementedFeatures": [
-    "home",
-    "dashboard",
-    "campaign-editing",
-    "seller-management",
-    "series-and-tickets",
-    "ticket-assignment",
-    "sales-and-reversals",
-    "returns-and-reassignments",
-    "seller-portal",
-    "operations-history",
-    "localstorage-persistence",
-    "demo-reset",
-    "tutorial-index",
-    "twenty-tutorial-lessons",
-    "tutorial-progress",
-    "ten-interactive-demos",
-    "business-rule-test-suite-source",
-    "academic-documentation"
-  ],
-  "pendingFeatures": [
-    "dependency-installation",
-    "package-lock-generation",
-    "production-build",
-    "automated-test-execution",
-    "manual-ui-validation",
-    "responsive-validation",
-    "accessibility-validation",
-    "real-screenshots",
-    "end-to-end-tests",
-    "repository-publication",
-    "github-pages-deployment",
-    "final-logo-replacement",
-    "academic-memory-personalization",
-    "memory-pdf-generation"
-  ],
-  "knownIssues": [
-    "Dependencies not installed because direct public npm access was unavailable and use of the internal mirror was not authorized",
-    "package-lock.json missing",
-    "Angular templates not validated by compiler",
-    "No runtime evidence available",
-    "No production bundle included"
-  ],
-  "deploymentStatus": "not_deployed_by_requirement",
-  "documentationStatus": "complete_draft_with_explicit_limitations",
-  "tutorialStatus": {
-    "lessonsDeclared": 20,
-    "lessonsGenerated": 20,
-    "educationalBodyWordsApproximate": 5083,
-    "browserValidation": "pending"
+  "lastUpdated": "2026-12-10",
+  "environment": {
+    "node": "25.9.0 (builds successfully; non-LTS warning)",
+    "npm": "11.12.1",
+    "registry": "https://registry.npmjs.org/"
   },
+  "resolvedVersions": {
+    "angularCore": "19.2.25",
+    "angularCli": "19.2.27",
+    "typescript": "5.7.3",
+    "bootstrap": "5.3.9",
+    "bootstrapIcons": "1.13.2",
+    "vitest": "2.1.9"
+  },
+  "packageLockStatus": "generated_and_npm_ci_verified",
+  "buildStatus": "passed_production_build",
+  "testStatus": "passed_19_of_19",
+  "browserStatus": "ten_main_routes_loaded_without_error_alerts_or_console_errors; full_flows_pending",
+  "tutorialStatus": {
+    "lessons": 20,
+    "jsonStringWordCountApproximate": 7661,
+    "interactiveDemoImplementation": "present; exhaustive_manual_validation_pending"
+  },
+  "securityStatus": {
+    "secretScan": "no credentials or private keys found in initial scan",
+    "npmAudit": "53 findings: 1 low, 32 moderate, 15 high, 5 critical; controlled remediation pending"
+  },
+  "pending": [
+    "repeat_final_verification_on_node_22_lts",
+    "complete_functional_flows_and_persistence_validation",
+    "responsive_and_accessibility_validation",
+    "end_to_end_tests",
+    "real_screenshots",
+    "dependency_security_remediation",
+    "github_pages_workflow_and_subpath_validation",
+    "repository_publication_with_user_authorization",
+    "academic_memory_personalization_and_final_pdf"
+  ],
   "repositoryUrl": "GITHUB_REPOSITORY_URL_PENDING",
   "githubPagesUrl": "GITHUB_PAGES_URL_PENDING",
-  "lastUpdated": "2026-12-10"
+  "deploymentStatus": "not_deployed_by_requirement"
 }

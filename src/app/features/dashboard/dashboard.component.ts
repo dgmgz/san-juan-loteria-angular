@@ -26,18 +26,20 @@ import { ProgressBarComponent } from '../../shared/components/progress-bar.compo
 
       @if (store.loading()) {
         <div class="section-card text-center py-5"><div class="spinner-border text-success" role="status"><span class="visually-hidden">Cargando</span></div></div>
-      } @else if (store.loadError(); as error) {
-        <div class="alert alert-danger">{{ error }}</div>
-      } @else if (store.metrics(); as metrics) {
+      } @else {
+        @if (store.loadError(); as error) {
+          <div class="alert alert-danger">{{ error }}</div>
+        } @else {
+          @if (store.metrics(); as metrics) {
         <div class="row g-3">
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Décimos totales" [value]="metrics.totalTickets | number" icon="bi-collection" [lessonLink]="['/tutorial/reactividad-signals']" /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Asignados" [value]="metrics.assignedTickets | number" icon="bi-person-check" help="Disponibles o vendidos." /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Sin asignar" [value]="metrics.unassignedTickets | number" icon="bi-inbox" /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Devueltos" [value]="metrics.returnedTickets | number" icon="bi-arrow-return-left" help="Pueden reasignarse posteriormente." /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Vendidos" [value]="metrics.soldTickets | number" icon="bi-check2-circle" help="{{ metrics.salePercentage }}% de la campaña" /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Importe vendido simulado" [value]="metrics.soldAmount | currency:'EUR'" icon="bi-cash-stack" help="No representa dinero cobrado." /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Recargo generado" [value]="metrics.generatedSurcharge | currency:'EUR'" icon="bi-piggy-bank" /></div>
-          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Vendedores activos" [value]="metrics.activeSellers | number" icon="bi-people" /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Décimos totales" [value]="(metrics.totalTickets | number) ?? ''" icon="bi-collection" [lessonLink]="['/tutorial/reactividad-signals']" /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Asignados" [value]="(metrics.assignedTickets | number) ?? ''" icon="bi-person-check" help="Disponibles o vendidos." /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Sin asignar" [value]="(metrics.unassignedTickets | number) ?? ''" icon="bi-inbox" /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Devueltos" [value]="(metrics.returnedTickets | number) ?? ''" icon="bi-arrow-return-left" help="Pueden reasignarse posteriormente." /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Vendidos" [value]="(metrics.soldTickets | number) ?? ''" icon="bi-check2-circle" help="{{ metrics.salePercentage }}% de la campaña" /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Importe vendido simulado" [value]="(metrics.soldAmount | currency:'EUR') ?? ''" icon="bi-cash-stack" help="No representa dinero cobrado." /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Recargo generado" [value]="(metrics.generatedSurcharge | currency:'EUR') ?? ''" icon="bi-piggy-bank" /></div>
+          <div class="col-sm-6 col-xl-3"><app-kpi-card label="Vendedores activos" [value]="(metrics.activeSellers | number) ?? ''" icon="bi-people" /></div>
         </div>
 
         <div class="row g-3 mt-1">
@@ -83,6 +85,8 @@ import { ProgressBarComponent } from '../../shared/components/progress-bar.compo
             </section>
           </div>
         </div>
+          }
+        }
       }
     </div>
   `

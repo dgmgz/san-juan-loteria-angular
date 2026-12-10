@@ -44,7 +44,7 @@ export function seedDemonstrationState(campaign: Campaign, sellers: Seller[]): L
   let state = createInitialState(campaign, sellers);
   const seedTime = '2026-09-21T09:00:00.000Z';
   const activeSellers = sellers.filter((seller) => seller.active);
-  if (activeSellers.length < 3 || state.series.length < 4) {
+  if (activeSellers.length === 0 || state.series.length < 4) {
     return state;
   }
 
@@ -54,8 +54,8 @@ export function seedDemonstrationState(campaign: Campaign, sellers: Seller[]): L
   const fourthSeriesTickets = ticketsInSeries(state, state.series[3].id).map((ticket) => ticket.id);
 
   state = must(assignTickets(state, activeSellers[0].id, firstSeriesTickets, seedTime));
-  state = must(assignTickets(state, activeSellers[1].id, secondSeriesTickets, seedTime));
-  state = must(assignTickets(state, activeSellers[2].id, thirdSeriesTickets, seedTime));
+  state = must(assignTickets(state, activeSellers[1 % activeSellers.length].id, secondSeriesTickets, seedTime));
+  state = must(assignTickets(state, activeSellers[2 % activeSellers.length].id, thirdSeriesTickets, seedTime));
   state = must(assignTickets(state, activeSellers[0].id, fourthSeriesTickets.slice(0, 5), seedTime));
 
   firstSeriesTickets.slice(0, 7).forEach((ticketId, index) => {

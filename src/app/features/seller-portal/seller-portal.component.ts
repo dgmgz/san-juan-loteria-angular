@@ -1,4 +1,3 @@
-import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { calculateSellerMetrics, seriesLabel } from '../../core/services/lottery-engine';
@@ -8,7 +7,7 @@ import { TicketAction, TicketCardComponent } from '../../shared/components/ticke
 
 @Component({
   standalone: true,
-  imports: [RouterLink, DecimalPipe, ProgressBarComponent, TicketCardComponent],
+  imports: [RouterLink, ProgressBarComponent, TicketCardComponent],
   template: `
     <div class="page-shell">
       <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
@@ -22,7 +21,7 @@ import { TicketAction, TicketCardComponent } from '../../shared/components/ticke
       @if (store.state(); as state) {
         <section class="section-card mb-4">
           <label class="form-label" for="portal-seller">Selecciona un vendedor ficticio</label>
-          <select id="portal-seller" class="form-select" [value]="selectedSeller()?.id ?? ''" (change)="selectedSellerId.set(asInput($event).value)">
+          <select id="portal-seller" class="form-select" [value]="selectedSeller().id" (change)="selectedSellerId.set(asInput($event).value)">
             @for (seller of state.sellers; track seller.id) { @if (seller.active) { <option [value]="seller.id">{{ seller.displayName }}</option> } }
           </select>
         </section>

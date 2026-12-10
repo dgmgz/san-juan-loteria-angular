@@ -2,10 +2,10 @@
 
 ## Críticas antes de continuar
 
-1. **Dependencias no instaladas.** No existe `node_modules`.
-2. **`package-lock.json` ausente.** No pudo generarse sin acceso autorizado a npm.
-3. **Build no verificado.** No puede afirmarse que Angular compile sin errores.
-4. **Tests no ejecutados.** La suite existe pero está pendiente.
+1. **Node no LTS.** El equipo usa Node 25.9.0; build y pruebas pasan, pero Angular CLI recomienda una línea LTS. Repetir con Node 22 antes de entregar.
+2. **Vulnerabilidades de toolchain.** `npm audit` informa 53 incidencias (1 baja, 32 moderadas, 15 altas y 5 críticas). No se aplicó `--force`; Angular 19 y Vitest 2 requieren una estrategia de actualización controlada.
+3. **Cobertura parcial.** 19 pruebas del motor pasan, pero faltan pruebas de componentes, formularios, persistencia real y E2E.
+4. **Validación de navegador parcial.** Las rutas principales cargan y la consola no muestra errores; faltan todos los flujos completos.
 5. **Capturas reales ausentes.** No se han fabricado capturas ficticias.
 
 ## Limitaciones funcionales
