@@ -1,0 +1,13 @@
+{
+  "id": "campaign-navidad-2026",
+  "name": "Lotería de Navidad 2026",
+  "lotteryNumber": "85812",
+  "administration": "El Botijo",
+  "startDate": "2026-09-21",
+  "endDate": "2026-12-19",
+  "faceValue": 20,
+  "salePrice": 23,
+  "surcharge": 3,
+  "totalSeries": 60,
+  "status": "active"
+}

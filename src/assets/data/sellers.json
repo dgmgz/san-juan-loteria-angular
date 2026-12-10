@@ -1,0 +1,44 @@
+[
+  {
+    "id": "seller-001",
+    "displayName": "María del Olmo Ficticia",
+    "type": "member",
+    "active": true,
+    "notes": "Vendedora de demostración creada para el proyecto académico."
+  },
+  {
+    "id": "seller-002",
+    "displayName": "Bar Plaza Ejemplo",
+    "type": "establishment",
+    "active": true,
+    "notes": "Establecimiento ficticio sin relación con comercios reales."
+  },
+  {
+    "id": "seller-003",
+    "displayName": "Asociación Vecinal Demo",
+    "type": "collaborator",
+    "active": true,
+    "notes": "Colaborador simulado para explicar la asignación de décimos."
+  },
+  {
+    "id": "seller-004",
+    "displayName": "Javier Molina Ejemplo",
+    "type": "member",
+    "active": true,
+    "notes": "Personaje ficticio utilizado en las pruebas funcionales."
+  },
+  {
+    "id": "seller-005",
+    "displayName": "Librería San Juan Demo",
+    "type": "establishment",
+    "active": false,
+    "notes": "Ejemplo de vendedor inactivo y no operativo."
+  },
+  {
+    "id": "seller-006",
+    "displayName": "Peña Cultural Simulada",
+    "type": "collaborator",
+    "active": true,
+    "notes": "Colaboradora ficticia para mostrar filtros y agrupaciones."
+  }
+]

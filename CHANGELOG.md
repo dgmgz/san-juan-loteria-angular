@@ -1,0 +1,38 @@
+# Changelog
+
+## 1.0.0 — Paquete inicial de traspaso
+
+### Añadido
+
+- Estructura Angular 19 objetivo con standalone components.
+- Identidad visual provisional SAN JUAN.
+- Página de inicio.
+- Dashboard con indicadores calculados dinámicamente.
+- Gestión de campaña.
+- Gestión de vendedores con formularios reactivos.
+- Gestión de series, décimos y asignaciones.
+- Registro y reversión de ventas simuladas.
+- Devoluciones y reasignaciones.
+- Portal de demostración del vendedor.
+- Historial de operaciones.
+- Persistencia en LocalStorage.
+- Reinicio de datos de demostración.
+- Tutorial Angular navegable con 20 capítulos.
+- Buscador de lecciones y progreso persistente.
+- Demostraciones interactivas de binding, eventos, control de flujo, componentes, comunicación, Signals, formularios, routing, JSON y persistencia.
+- Suite de pruebas Vitest del motor de negocio.
+- Documentación técnica y académica.
+- Borrador de memoria en Markdown.
+- Documentación de despliegue posterior.
+- Documento de traspaso HANDOVER.md.
+- Estado estructurado PROJECT_STATUS.json.
+
+### No completado por restricciones del entorno
+
+- Instalación de dependencias.
+- Generación de `package-lock.json`.
+- Compilación.
+- Ejecución de pruebas.
+- Capturas reales.
+- Build de producción.
+- Conversión de memoria a DOCX/PDF.

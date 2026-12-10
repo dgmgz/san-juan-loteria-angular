@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "introduccion-justificacion",
+    "title": "Introducción y justificación",
+    "description": "Qué es Angular, qué problema resuelve y por qué se ha elegido para el caso San Juan.",
+    "level": "inicial",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Comprender qué es un framework frontend y qué aporta Angular.",
+      "Distinguir framework, librería y SPA.",
+      "Justificar técnicamente la elección de Angular."
+    ],
+    "prerequisites": [],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular es un framework de desarrollo frontend escrito en TypeScript que permite construir aplicaciones web ricas como SPA: una única página HTML carga la aplicación y el router cambia las vistas sin recargar completamente el navegador. A diferencia de una librería puntual, un framework propone una arquitectura completa: componentes, inyección de dependencias, formularios, enrutado, tooling y compilación.",
+          "La diferencia práctica es importante. React se centra principalmente en la vista y deja muchas decisiones a librerías externas; Vue ofrece un marco progresivo muy flexible; Flutter Web transpira desde un ecosistema orientado a aplicaciones multiplataforma. Angular resulta especialmente adecuado cuando se desea una estructura opinada, tipado fuerte y un conjunto integrado de utilidades. En un proyecto académico esto facilita explicar decisiones coherentes en lugar de comparar configuraciones de terceros."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El caso San Juan necesita varias pantallas relacionadas, formularios validados, estado compartido, navegación y persistencia local. Angular cubre esos requisitos sin incorporar un backend. Además, sus Standalone Components permiten enseñar una arquitectura moderna sin la indirección histórica de módulos NgModule.",
+          "La elección no pretende afirmar que Angular sea siempre superior. Se justifica porque encaja con el objetivo didáctico: una aplicación medianamente compleja, un equipo que quiere convenciones claras y una evaluación centrada en explicar el funcionamiento completo de un framework. La aplicación no copia la plataforma real de la Cofradía; utiliza el contexto como caso de negocio independiente y datos ficticios."
+        ],
+        "code": {
+          "title": "Arquitectura conceptual de la SPA",
+          "language": "typescript",
+          "content": "// La aplicación se divide en dos áreas que comparten servicios y componentes.\n// Área de gestión: dashboard, vendedores, series, ventas y devoluciones.\n// Área educativa: tutorial, lecciones y demostraciones interactivas.\n// Angular Router decide qué componente mostrar según la URL."
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Para evaluar la idoneidad de Angular conviene observar el ciclo completo: definir una pantalla, compartir estado, validar datos y compilar. Si solo se necesitara mostrar texto estático, el framework estaría sobredimensionado. En este caso hay interacción, navegación y reglas de negocio suficientes para justificarlo, pero sin llegar a la complejidad de un sistema empresarial con backend. Esa proporción entre problema y herramienta es una decisión de ingeniería, no una preferencia estética."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Al terminar debes poder explicar por qué Angular no es solamente 'una librería para pintar HTML'. La evidencia visible será la propia aplicación: varias rutas, servicios compartidos, formularios y componentes reutilizables conviviendo en una misma SPA."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "SPA",
+      "framework",
+      "motivación"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de TypeScript",
+        "url": "https://www.typescriptlang.org/docs/"
+      },
+      {
+        "label": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/es/docs/Web"
+      }
+    ],
+    "order": 1
+  },
+  {
+    "id": "lesson-02",
+    "slug": "prerrequisitos-herramientas",
+    "title": "Prerrequisitos y herramientas",
+    "description": "Base necesaria de HTML, CSS, JavaScript, TypeScript, Node.js, npm, Angular CLI, editor y Git.",
+    "level": "inicial",
+    "estimatedMinutes": 30,
+    "objectives": [
+      "Identificar los conocimientos previos necesarios.",
+      "Comprender el papel de Node.js, npm y Angular CLI.",
+      "Reconocer por qué no se usa backend ni base de datos."
+    ],
+    "prerequisites": [
+      "Conceptos básicos de programación"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular trabaja sobre tecnologías web estándar. HTML define la estructura, CSS la presentación y JavaScript la ejecución en navegador. TypeScript añade tipado estático y herramientas de comprobación que después se compilan a JavaScript. No es obligatorio ser experto, pero sí comprender variables, funciones, objetos, arrays, promesas y módulos.",
+          "Node.js no actúa aquí como servidor de producción. Se utiliza como entorno de herramientas: npm descarga dependencias y Angular CLI compila, sirve y comprueba el proyecto. Git controla versiones, aunque este paquete se entrega sin publicar todavía en un repositorio remoto. Un editor como Visual Studio Code aporta autocompletado, navegación por símbolos y detección temprana de errores."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "La aplicación San Juan se ejecuta completamente como frontend estático. Los datos iniciales viven en ficheros JSON dentro de assets y las operaciones posteriores se guardan en LocalStorage. Por tanto, no existe autenticación real, base de datos ni conexión a servicios externos. Esta limitación es deliberada: reduce superficie de despliegue y centra la actividad en el framework frontend.",
+          "Las versiones exactas usadas se documentan en README.md y PROJECT_STATUS.json. Es importante reproducir el proyecto con Node.js 20 y npm 10 porque Angular 19 es compatible con esa combinación. Cuando se publica en otro equipo, package-lock.json fija el árbol de dependencias."
+        ],
+        "code": {
+          "title": "Comprobación del entorno",
+          "language": "bash",
+          "content": "node --version\nnpm --version\nnpm ci\nnpm start"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Un error frecuente es creer que Node.js significa automáticamente 'servidor'. En este proyecto actúa como runtime de construcción: ejecuta npm, Angular CLI, esbuild y Vitest. El navegador no ejecuta Node ni TypeScript directamente; recibe JavaScript, HTML y CSS producidos por el build. Comprender esa separación evita confusiones cuando se habla de dependencias, puertos locales o despliegue estático."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "La comprobación práctica consiste en ejecutar node --version y npm --version, instalar dependencias y arrancar el servidor de desarrollo. Si alguno de estos pasos falla, debe resolverse antes de seguir el tutorial."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "entorno",
+      "Node.js",
+      "npm"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Node.js",
+        "url": "https://nodejs.org/docs/latest/api/"
+      },
+      {
+        "label": "Documentación oficial de npm",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "label": "Documentación oficial de TypeScript",
+        "url": "https://www.typescriptlang.org/docs/"
+      }
+    ],
+    "order": 2
+  },
+  {
+    "id": "lesson-03",
+    "slug": "instalacion-configuracion",
+    "title": "Instalación y configuración",
+    "description": "Pasos reproducibles para instalar dependencias, comprender package.json y ejecutar o compilar el proyecto.",
+    "level": "inicial",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Instalar un proyecto Angular existente.",
+      "Diferenciar dependencias y dependencias de desarrollo.",
+      "Interpretar angular.json, package.json y package-lock.json."
+    ],
+    "prerequisites": [
+      "Prerrequisitos y herramientas"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "npm utiliza package.json como manifiesto: scripts, dependencias de ejecución y dependencias de desarrollo. Las primeras se necesitan en la aplicación compilada, como @angular/core o Bootstrap. Las segundas son herramientas, como Angular CLI, TypeScript o Vitest. package-lock.json registra versiones exactas e integridad para que npm ci produzca una instalación reproducible.",
+          "Angular CLI no necesita instalarse globalmente para trabajar en este proyecto porque está en devDependencies y puede invocarse mediante npm scripts. angular.json indica el builder, el punto de entrada, los estilos, los recursos estáticos y los límites de tamaño del build. tsconfig.json activa el modo estricto de TypeScript y la comprobación de templates."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "En San Juan los assets JSON y el logotipo provisional se encuentran bajo src/assets y se copian al build. Los estilos globales importan Bootstrap, Bootstrap Icons y styles.css. El script npm start ejecuta ng serve; npm run build genera una versión de producción en dist; npm test ejecuta pruebas de reglas de negocio con Vitest.",
+          "En un entorno corporativo puede ser necesario configurar un registry npm interno o certificados, pero el proyecto no contiene credenciales ni configuración corporativa. La variable PATH permite localizar node y npm cuando la instalación no la configura automáticamente; en la mayoría de sistemas modernos no hay que tocarla manualmente."
+        ],
+        "code": {
+          "title": "Scripts verificados del proyecto",
+          "language": "bash",
+          "content": "npm ci\nnpm start\nnpm test\nnpm run build"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "La instalación desde cero debe empezar con npm ci, no con npm install, cuando existe package-lock.json. npm ci respeta el lockfile y elimina node_modules antes de instalar, lo que produce un entorno más reproducible. npm install es adecuado durante desarrollo para añadir o actualizar paquetes, pero puede modificar el lockfile. Esta distinción es relevante cuando otro estudiante o asistente continúa el proyecto en un ordenador distinto."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Después de npm ci, la carpeta node_modules existe localmente pero nunca debe copiarse al entregable. El criterio de éxito es que npm start abra la aplicación en un puerto local y npm run build finalice sin errores."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "instalación",
+      "CLI",
+      "configuración"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de npm",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "label": "Documentación oficial de Node.js",
+        "url": "https://nodejs.org/docs/latest/api/"
+      }
+    ],
+    "order": 3
+  },
+  {
+    "id": "lesson-04",
+    "slug": "hello-world",
+    "title": "Hello World en Angular",
+    "description": "Primera aproximación con un componente inicial que muestra un mensaje de bienvenida de San Juan.",
+    "level": "inicial",
+    "estimatedMinutes": 25,
+    "objectives": [
+      "Comprender qué es un componente inicial.",
+      "Relacionar clase, template, estilos y bootstrap.",
+      "Ejecutar una primera aplicación mínima."
+    ],
+    "prerequisites": [
+      "Instalación y configuración"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Un componente Angular combina una clase TypeScript con un template HTML y, opcionalmente, estilos. El decorador @Component aporta metadatos: selector, imports y presentación. En aplicaciones standalone, main.ts arranca el componente raíz mediante bootstrapApplication y un objeto de configuración con providers.",
+          "El Hello World no es una pérdida de tiempo: introduce el ciclo completo editar → guardar → recargar → observar. Si el mensaje cambia sin errores, el toolchain está correctamente instalado y ya se puede pasar a una arquitectura mayor."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El mensaje académico propuesto es 'Bienvenido a la gestión de lotería de San Juan'. En el proyecto real ese componente inicial evoluciona hasta AppComponent, que incorpora navegación, aviso académico, router-outlet y footer. La transición es intencionada: primero se comprende el ciclo mínimo y después se analiza una shell profesional.",
+          "En Angular 19 los componentes generados son standalone por defecto. Esto significa que declaran sus propios imports. En el ejemplo, RouterOutlet se importa porque el template lo utiliza. Mantener esta relación explícita ayuda a estudiantes a entender dependencias visuales sin buscar módulos ocultos."
+        ],
+        "code": {
+          "title": "Componente raíz simplificado",
+          "language": "typescript",
+          "content": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  template: '<h1>Bienvenido a la gestión de lotería de San Juan</h1>'\n})\nexport class AppComponent {}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "El arranque tiene tres niveles: index.html contiene app-root; main.ts invoca bootstrapApplication; AppComponent renderiza el primer template. A partir de ahí Angular asume el control del árbol de componentes. En una SPA no se edita index.html para cada pantalla. Entender este punto evita el error de duplicar manualmente estructuras que deben generarse mediante componentes y routing."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "El resultado esperado es una pantalla renderizada en navegador. Un error habitual es modificar app.component.ts pero no el template correcto, o pensar que index.html debe contener manualmente cada pantalla; en realidad solo contiene app-root."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "componente",
+      "bootstrap"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 4
+  },
+  {
+    "id": "lesson-05",
+    "slug": "anatomia-proyecto",
+    "title": "Anatomía de un proyecto Angular",
+    "description": "Recorrido por la estructura real de carpetas, ficheros, recursos, rutas, modelos, servicios y pruebas.",
+    "level": "inicial",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Interpretar la estructura de directorios del proyecto.",
+      "Distinguir código core, shared, features y layout.",
+      "Localizar recursos públicos, datos JSON y documentación."
+    ],
+    "prerequisites": [
+      "Hello World"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Un proyecto Angular no es una colección arbitraria de ficheros. src contiene el código compilado; main.ts arranca la aplicación; styles.css define el sistema visual global; app reúne componentes, servicios y rutas. En aplicaciones con assets, las imágenes y datos se copian al resultado si están declarados en angular.json.",
+          "La estructura por funcionalidades evita mezclar todo en una carpeta components. core contiene modelos y servicios compartidos; shared contiene piezas visuales reutilizables; features agrupa pantallas; layout y app.routes.ts definen navegación. Esta separación no es obligatoria, pero hace explicable una aplicación que crece."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "San Juan utiliza core/models para Campaign, Seller, LotterySeries, LotteryTicket, Assignment y Operation. lottery-engine.ts implementa reglas puras; lottery-store.service.ts adapta esas reglas a Signals, HttpClient y LocalStorage. Las pantallas de dashboard, vendedores o ventas consumen el store, pero no duplican reglas de negocio.",
+          "La documentación vive en docs y la raíz contiene README.md, REQUIREMENTS.md, ARCHITECTURE.md y demás artefactos académicos. Las pruebas de dominio se encuentran en tests. No se han creado directorios vacíos artificialmente: la estructura orientativa se adapta a lo que realmente existe."
+        ],
+        "code": {
+          "title": "Árbol simplificado real",
+          "language": "bash",
+          "content": "src/\n  app/\n    core/models/\n    core/services/\n    shared/components/\n    features/\n    app.routes.ts\n    app.config.ts\n  assets/data/\ntests/\ndocs/"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "La regla práctica utilizada es colocar cada artefacto junto a su responsabilidad. Una regla que afecta a toda la campaña está en core; una tarjeta visual reusable está en shared; una pantalla concreta está en features. Si mañana se añade exportación de datos, habría que decidir primero si es una regla de negocio, una utilidad o una interacción de una pantalla. La estructura documenta decisiones tanto como el propio código."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Explora el árbol y localiza dónde cambiarías una regla, dónde cambiarías un color y dónde añadirías una pantalla. Esa capacidad de orientación es el objetivo del capítulo."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "estructura",
+      "arquitectura"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 5
+  },
+  {
+    "id": "lesson-06",
+    "slug": "typescript-modelado",
+    "title": "TypeScript y modelado del dominio",
+    "description": "Interfaces, uniones de tipos, colecciones, validación y modelado de campaña, vendedores, series y décimos.",
+    "level": "intermedio",
+    "estimatedMinutes": 45,
+    "objectives": [
+      "Usar interfaces para modelar entidades.",
+      "Restringir estados con uniones de tipos.",
+      "Comprender cómo el tipado previene errores de negocio."
+    ],
+    "prerequisites": [
+      "Prerrequisitos de JavaScript y TypeScript"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "TypeScript añade un sistema de tipos que desaparece al compilar, pero ayuda durante el desarrollo. Una interface describe la forma de un objeto; una unión de literales limita valores posibles; los arrays y Records representan colecciones. Los campos opcionales se marcan con ? y obligan a comprobar su existencia antes de usarlos.",
+          "El tipado no sustituye validaciones en tiempo de ejecución. Por ejemplo, TypeScript sabe que un ticket puede ser 'sold', pero no puede impedir que un JSON externo traiga un valor incorrecto. Por eso las reglas del dominio validan operaciones y el store comprueba consistencia."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "En San Juan TicketStatus solo admite unassigned, available, sold y returned. Esto evita errores como escribir 'selled'. LotteryTicket incluye assignedSellerId opcional porque un décimo sin asignar no tiene vendedor. Campaign contiene importes y fechas; Operation conserva trazabilidad de ventas, devoluciones y reasignaciones.",
+          "El diseño distingue entidad y métrica. CampaignMetrics no se persiste porque se calcula desde tickets y campaign. Esta decisión evita inconsistencias: nunca hay que sincronizar manualmente un contador vendidoTotal con el estado real de cada décimo."
+        ],
+        "code": {
+          "title": "Modelo real de décimo",
+          "language": "typescript",
+          "content": "export type TicketStatus = 'unassigned' | 'available' | 'sold' | 'returned';\n\nexport interface LotteryTicket {\n  id: string;\n  campaignId: string;\n  seriesId: string;\n  fractionNumber: number;\n  status: TicketStatus;\n  assignedSellerId?: string;\n  soldAt?: string;\n  returnedAt?: string;\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "El dominio podría haberse modelado con clases, pero se han preferido interfaces y funciones porque el estado se serializa en JSON y no necesita comportamiento encapsulado en instancias. Las funciones reciben estado y devuelven estado nuevo. Esta aproximación simplifica persistencia y pruebas. Las uniones de literales actúan como vocabulario controlado: cualquier estado nuevo exige revisar compilaciones, métricas y representación visual."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Cambia mentalmente un estado permitido por uno inexistente y observa que TypeScript lo marca antes de ejecutar. Después comprueba en lottery-engine.ts cómo las reglas bloquean también operaciones inválidas en tiempo de ejecución."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "TypeScript",
+      "modelos",
+      "dominio"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de TypeScript",
+        "url": "https://www.typescriptlang.org/docs/"
+      }
+    ],
+    "order": 6
+  },
+  {
+    "id": "lesson-07",
+    "slug": "componentes-reutilizables",
+    "title": "Componentes reutilizables",
+    "description": "Decorador Component, standalone components, composición y piezas visuales compartidas.",
+    "level": "intermedio",
+    "estimatedMinutes": 40,
+    "objectives": [
+      "Comprender el decorador Component y sus metadatos.",
+      "Diseñar componentes pequeños y reutilizables.",
+      "Distinguir componentes de pantalla y componentes compartidos."
+    ],
+    "prerequisites": [
+      "Hello World",
+      "Anatomía del proyecto"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Un componente encapsula presentación e interacción. Sus metadatos declaran el selector, imports y template. Standalone Components simplifican la reutilización porque cada pieza indica explícitamente qué necesita. La composición permite construir pantallas complejas combinando piezas pequeñas: una tarjeta KPI no sabe calcular ventas, solo presenta valores que recibe.",
+          "Una buena separación evita duplicar markup. Si el estilo de un estado de décimo aparece en ventas, series y portal, conviene extraerlo. Si una tabla compleja se usa una sola vez, no hace falta abstraerla prematuramente."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "San Juan incluye KpiCardComponent, StatusBadgeComponent, ProgressBarComponent y TicketCardComponent. La tarjeta de décimo recibe datos mediante inputs y emite acciones hacia el padre. Esa pieza se usa en ventas y portal, demostrando reutilización real, no un ejemplo artificial.",
+          "Las pantallas como DashboardComponent sí conocen el dominio y el store. En cambio shared/components contiene elementos presentacionales. Esta distinción facilita pruebas y explica por qué la lógica de negocio está en servicios, no repartida en templates."
+        ],
+        "code": {
+          "title": "Input y output en una tarjeta",
+          "language": "typescript",
+          "content": "@Component({\n  selector: 'app-ticket-card',\n  standalone: true,\n  templateUrl: './ticket-card.component.html'\n})\nexport class TicketCardComponent {\n  readonly ticket = input.required<LotteryTicket>();\n  readonly action = output<TicketAction>();\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Un componente pequeño no siempre es mejor por defecto. La medida correcta es la cohesión: todo lo que cambia junto debe permanecer junto. En San Juan, una tarjeta KPI cambia cuando cambia el formato de indicadores, no cuando cambia la regla de venta. En cambio, el dashboard sí cambia cuando se decide qué indicadores mostrar. Esa separación permite evolucionar una parte sin romper la otra y hace que el código pueda explicarse de forma incremental."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Abre dos pantallas que usan la tarjeta de décimo y comprueba que la misma representación visual aparece con datos distintos. Esa repetición controlada es la evidencia de reutilización."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "componentes",
+      "standalone",
+      "reutilización"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 7,
+    "demo": "components"
+  },
+  {
+    "id": "lesson-08",
+    "slug": "data-binding",
+    "title": "Data binding",
+    "description": "Interpolación, property binding, event binding y two-way binding con ejemplos de lotería.",
+    "level": "intermedio",
+    "estimatedMinutes": 40,
+    "objectives": [
+      "Diferenciar los cuatro mecanismos principales de binding.",
+      "Relacionar cambios de datos con actualizaciones visuales.",
+      "Evitar manipulación directa del DOM."
+    ],
+    "prerequisites": [
+      "Componentes reutilizables"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular sincroniza clase y template mediante binding. La interpolación {{ valor }} muestra datos; [propiedad] asigna valores al DOM o a componentes; (evento) responde a acciones; [(ngModel)] combina entrada y salida en formularios template-driven. En este proyecto predominan formularios reactivos, por lo que el two-way binding se explica pero no se usa como mecanismo principal.",
+          "El beneficio es que el desarrollador modifica estado y Angular actualiza la vista. No hace falta buscar elementos con document.querySelector ni sincronizar manualmente clases y textos."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El número de lotería se muestra por interpolación en la campaña. Los botones de venta se habilitan o deshabilitan mediante property binding. Un click en una tarjeta emite un evento que llega al componente padre. Los filtros de vendedores actualizan señales en eventos input o change.",
+          "La relación entre binding y reactividad debe entenderse bien: binding es el mecanismo de conexión template-clase; Signals es el mecanismo moderno que informa eficientemente de qué valores han cambiado."
+        ],
+        "code": {
+          "title": "Tres tipos de binding",
+          "language": "html",
+          "content": "<strong>{{ campaign.lotteryNumber }}</strong>\n<button [disabled]=\"!canSell\">Registrar venta</button>\n<button (click)=\"sellTicket(ticket.id)\">Vender</button>"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "El binding no ejecuta lógica de negocio por sí mismo; solo expone y comunica datos. Por eso no conviene escribir expresiones complejas en templates. Si en una interpolación aparecen cálculos largos, filtros o llamadas repetidas, probablemente esa responsabilidad debe trasladarse a una signal computed, un pipe o un método del servicio. La plantilla queda entonces como una representación declarativa y mucho más fácil de revisar."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "La demostración permite cambiar el nombre de una campaña ficticia y ver cómo el resultado aparece inmediatamente. También muestra un botón cuyo disabled depende del estado."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "binding",
+      "templates"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/es/docs/Web"
+      }
+    ],
+    "order": 8,
+    "demo": "binding"
+  },
+  {
+    "id": "lesson-09",
+    "slug": "templates-control-flujo",
+    "title": "Templates y control de flujo",
+    "description": "Renderizado condicional, listas, track, estados vacíos y sintaxis moderna @if/@for.",
+    "level": "intermedio",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Utilizar @if y @for en templates modernos.",
+      "Renderizar listas con track estable.",
+      "Diseñar estados vacíos y errores comprensibles."
+    ],
+    "prerequisites": [
+      "Data binding"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular 17 introdujo una sintaxis de control de flujo más legible: @if para condicionales y @for para listas. En listas, track indica la identidad estable de cada elemento, normalmente un id. Esto ayuda a Angular a reutilizar DOM correctamente cuando cambian datos.",
+          "Los estados vacíos no son un adorno. Una aplicación real debe decir claramente que no hay resultados, que los filtros no coinciden o que los datos todavía cargan. Ocultar una tabla sin explicación parece un fallo."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El listado de vendedores utiliza @for seller of filteredSellers(); track seller.id y un bloque @empty cuando no hay coincidencias. Las series muestran contenido expandible mediante @if. Las pantallas de ventas informan si no existen décimos que coincidan con vendedor, texto o estado.",
+          "En los templates no debe colocarse lógica pesada. Los filtros se calculan en computed o métodos del componente, y el template se limita a recorrer resultados. Esto mejora legibilidad y reduce trabajo repetido durante la detección de cambios."
+        ],
+        "code": {
+          "title": "Control de flujo moderno",
+          "language": "html",
+          "content": "@for (seller of filteredSellers(); track seller.id) {\n  <tr><td>{{ seller.displayName }}</td></tr>\n} @empty {\n  <tr><td>No hay vendedores que coincidan.</td></tr>\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "El uso de track es especialmente importante cuando una lista cambia por operaciones de negocio. Sin identidad estable, Angular puede reutilizar elementos de forma poco precisa y producir efectos visuales confusos. En los décimos existe un id único generado desde serie y fracción, por lo que track ticket.id es una elección natural. Además, el bloque @empty convierte un caso potencialmente confuso en información útil para la persona usuaria."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Filtra por un texto inexistente y observa el estado vacío. Luego cambia el tipo de vendedor en la demo y comprueba cómo la lista se actualiza sin recargar la página."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "templates",
+      "@if",
+      "@for"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 9,
+    "demo": "flow"
+  },
+  {
+    "id": "lesson-10",
+    "slug": "comunicacion-componentes",
+    "title": "Comunicación entre componentes",
+    "description": "Inputs, outputs, eventos padre-hijo y separación de responsabilidades.",
+    "level": "intermedio",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Pasar datos a un componente hijo con inputs.",
+      "Emitir acciones hacia el padre con outputs.",
+      "Mantener la lógica de negocio fuera del componente visual."
+    ],
+    "prerequisites": [
+      "Componentes reutilizables"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "La comunicación padre-hijo sigue una dirección clara: el padre entrega datos mediante inputs y el hijo notifica intenciones mediante outputs. El hijo no debería conocer servicios de negocio si su función es visual. Así se puede reutilizar en contextos distintos y probarlo de forma aislada.",
+          "Esta arquitectura evita efectos difíciles de rastrear. Cuando el usuario pulsa 'Vender', la tarjeta no decide cómo persistir ni qué reglas aplicar; emite una acción. El padre llama al store, y el store aplica reglas del engine."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "TicketCardComponent recibe ticket, etiqueta de serie y vendedor. Emite 'sell', 'reverse' o 'return'. SalesComponent y SellerPortalComponent interpretan esa acción llamando a métodos diferentes del store. Esta es una evidencia directa de reutilización con comportamiento controlado por el padre.",
+          "En la demo el componente padre contador incrementa cada vez que recibe un evento. El ejemplo está aislado para no alterar los datos reales de la campaña."
+        ],
+        "code": {
+          "title": "Padre que interpreta un output",
+          "language": "typescript",
+          "content": "perform(ticket: LotteryTicket, action: TicketAction): void {\n  if (action === 'sell') this.store.sellTicket(ticket.id);\n  if (action === 'reverse') this.store.reverseSale(ticket.id);\n  if (action === 'return') this.store.returnTicket(ticket.id);\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "La comunicación por outputs expresa intención, no orden obligatoria. Cuando la tarjeta emite sell, está comunicando que la persona usuaria quiere vender. La aplicación puede aceptar, rechazar o transformar esa intención según reglas. Esta distinción es fundamental en sistemas interactivos: la interfaz no debería asumir que una acción siempre será válida. El feedback del store informa del resultado real de la operación."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Pulsa varias veces el décimo de demostración. Debe aumentar el contador del padre y alternar el estado visual, demostrando que el evento cruzó el límite del componente."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "inputs",
+      "outputs",
+      "eventos"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 10,
+    "demo": "communication"
+  },
+  {
+    "id": "lesson-11",
+    "slug": "servicios-inyeccion",
+    "title": "Servicios e inyección de dependencias",
+    "description": "Separación entre presentación y lógica mediante servicios compartidos e inyección.",
+    "level": "intermedio",
+    "estimatedMinutes": 40,
+    "objectives": [
+      "Comprender qué es un servicio en Angular.",
+      "Utilizar inyección de dependencias con inject.",
+      "Centralizar reglas de negocio sin duplicación."
+    ],
+    "prerequisites": [
+      "TypeScript y modelado"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Un servicio es una clase que encapsula lógica no visual: acceso a datos, transformaciones, reglas o integración con APIs. Angular la instancia y la inyecta donde se necesita. providedIn: 'root' crea normalmente una instancia compartida en toda la aplicación.",
+          "La inyección de dependencias facilita sustituir implementaciones en pruebas y evita que los componentes construyan manualmente sus colaboradores. En Angular moderno puede usarse inject(HttpClient) o inject(LotteryStoreService) dentro del contexto de inyección."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "LotteryStoreService es la fachada que usan las pantallas. Mantiene el estado con signal, expone metrics computed, carga JSON inicial, persiste en LocalStorage y delega operaciones en funciones puras de lottery-engine.ts. La separación es deliberada: el engine puede probarse sin Angular ni navegador.",
+          "Dashboard, ventas y portal no calculan importes por su cuenta. Todos leen el mismo estado o funciones de cálculo. Esta decisión evita duplicación y explica el valor académico de los servicios."
+        ],
+        "code": {
+          "title": "Fachada de estado compartido",
+          "language": "typescript",
+          "content": "@Injectable({ providedIn: 'root' })\nexport class LotteryStoreService {\n  private readonly stateSignal = signal<LotteryState | null>(null);\n  readonly state = this.stateSignal.asReadonly();\n  readonly metrics = computed(() => {\n    const state = this.stateSignal();\n    return state ? calculateCampaignMetrics(state) : null;\n  });\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Centralizar lógica no significa crear un servicio gigante que lo haga todo. Por eso existen dos niveles: funciones puras del engine y fachada reactiva del store. Las funciones puras son fáciles de probar; la fachada conoce el ciclo de vida Angular, carga assets, persiste y expone Signals. Mantener esta frontera evita que detalles de navegador contaminen reglas de negocio y que las reglas queden dispersas por componentes."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Vende un décimo en ventas y abre el dashboard: el indicador cambia porque ambas pantallas comparten el mismo store. No hay recarga ni sincronización manual."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "servicios",
+      "inyección",
+      "estado"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 11
+  },
+  {
+    "id": "lesson-12",
+    "slug": "reactividad-signals",
+    "title": "Reactividad y Angular Signals",
+    "description": "signal, computed, dependencias y actualización automática de indicadores al vender un décimo.",
+    "level": "avanzado",
+    "estimatedMinutes": 50,
+    "objectives": [
+      "Comprender el estado reactivo con Signals.",
+      "Derivar valores con computed.",
+      "Relacionar una venta con la actualización de todos los indicadores."
+    ],
+    "prerequisites": [
+      "Servicios e inyección"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Una signal es una referencia reactiva a un valor. Cuando se actualiza, Angular sabe qué consumidores dependen de ella. computed crea valores derivados que se recalculan cuando cambian sus dependencias. Esto permite expresar 'los indicadores dependen de tickets' sin subscripciones manuales.",
+          "La diferencia con variables normales es la trazabilidad de dependencias. Si una plantilla lee metrics(), Angular registra esa dependencia. Cuando el store cambia stateSignal, la computed se invalida y la interfaz se actualiza."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "La venta de un décimo reemplaza el estado por una copia con ese ticket en sold. A partir de ahí se recalculan vendidos, disponibles, porcentaje, importe y recargo. Ninguno de esos números se almacena de forma independiente, por lo que no pueden quedar desincronizados.",
+          "La demo representa una serie de diez décimos. Cada botón invierte un valor booleano y los computed calculan inmediatamente asignados, vendidos, disponibles, porcentaje, importe y recargo con precios de 23 y 3 euros."
+        ],
+        "code": {
+          "title": "Cálculo derivado",
+          "language": "typescript",
+          "content": "readonly metrics = computed(() => {\n  const state = this.stateSignal();\n  return state ? calculateCampaignMetrics(state) : null;\n});\n\nsellTicket(ticketId: string): OperationResult {\n  return this.apply((state) => sellTicket(state, ticketId));\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Las signals favorecen un modelo mental de datos derivados. En lugar de preguntarse '¿qué contador debo incrementar?', se pregunta '¿qué cambió en la realidad del dominio?'. Lo que cambia es el estado del décimo; todos los importes y porcentajes son derivaciones. Este enfoque reduce errores de sincronización. También obliga a diseñar operaciones coherentes, porque una mutación incompleta del estado se reflejaría inmediatamente en todas las pantallas."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Pulsa décimos de la serie demo y observa los seis indicadores. Después realiza una venta real en la aplicación y compara el comportamiento con el panel."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "Signals",
+      "computed",
+      "estado reactivo"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 12,
+    "demo": "signals"
+  },
+  {
+    "id": "lesson-13",
+    "slug": "routing-navegacion",
+    "title": "Routing y navegación",
+    "description": "Angular Router, rutas lazy-loaded, RouterLink, RouterOutlet, parámetros y rutas inexistentes.",
+    "level": "intermedio",
+    "estimatedMinutes": 40,
+    "objectives": [
+      "Configurar rutas de una SPA.",
+      "Navegar con routerLink y mostrar vistas en router-outlet.",
+      "Utilizar lazy loading y parámetros de lección."
+    ],
+    "prerequisites": [
+      "Componentes reutilizables"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular Router asocia segmentos de URL con componentes. router-outlet actúa como punto de inserción y routerLink genera navegación interna sin recargar la página. loadComponent permite cargar diferido una pantalla, reduciendo el JavaScript inicial.",
+          "Las rutas con parámetros, como tutorial/:slug, permiten reutilizar el mismo componente para veinte lecciones. Una ruta comodín ** redirige al inicio para gestionar URLs inexistentes."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "San Juan usa rutas explícitas para dashboard, campaña, vendedores, series, ventas, devoluciones, portal, historial y tutorial. El menú principal marca la ruta activa con routerLinkActive. LessonComponent lee el parámetro slug y busca la lección correspondiente en TutorialService.",
+          "Para hosting estático se documenta una estrategia compatible con GitHub Pages. El proyecto utiliza navegación normal en desarrollo y prepara instrucciones de base href; la decisión definitiva puede ajustarse al publicar."
+        ],
+        "code": {
+          "title": "Rutas reales simplificadas",
+          "language": "typescript",
+          "content": "export const routes: Routes = [\n  { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) },\n  { path: 'tutorial/:slug', loadComponent: () => import('./features/tutorial/lesson.component').then(m => m.LessonComponent) },\n  { path: '**', redirectTo: '' }\n];"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "El routing no es solo un menú. Es parte del modelo de navegación de la aplicación: determina qué puede compartirse como URL, qué estado sobrevive a una recarga y cómo se organiza el código mediante lazy loading. En una aplicación pública habría que valorar además SEO y deep linking. Aquí se prioriza una navegación clara entre gestión y aprendizaje, con parámetros previsibles y una ruta comodín controlada."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Pulsa los enlaces de la demo y comprueba que cambian vista y URL sin recarga completa. Abre una lección concreta y observa cómo el slug determina el contenido."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "Router",
+      "navegación",
+      "lazy loading"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 13,
+    "demo": "routing"
+  },
+  {
+    "id": "lesson-14",
+    "slug": "formularios-validacion",
+    "title": "Formularios y validación",
+    "description": "Reactive Forms, FormGroup, FormControl, Validators, errores y validación de negocio.",
+    "level": "intermedio",
+    "estimatedMinutes": 45,
+    "objectives": [
+      "Construir formularios reactivos tipados.",
+      "Aplicar validadores síncronos.",
+      "Mostrar errores comprensibles y bloquear envíos inválidos."
+    ],
+    "prerequisites": [
+      "Data binding",
+      "TypeScript"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Reactive Forms representa el formulario como un modelo explícito en TypeScript. FormGroup agrupa controles; FormControl conserva valor y estado; Validators define reglas como required, minLength, min o pattern. El template enlaza ese modelo con formControlName.",
+          "La validación visual no sustituye la validación de negocio. Un formulario puede aceptar números positivos, pero la regla de campaña también exige salePrice = faceValue + surcharge. Esa segunda comprobación pertenece al dominio."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El alta de vendedores exige un nombre de al menos tres caracteres y un tipo válido. La edición de campaña valida número de cinco dígitos, importes y fechas. Los botones se deshabilitan cuando el formulario es inválido y los mensajes aparecen junto al campo afectado.",
+          "Se ha elegido Reactive Forms porque la aplicación necesita control programático, validación explícita y consistencia académica. ngModel sería suficiente para filtros simples, pero no para el núcleo del proyecto."
+        ],
+        "code": {
+          "title": "Formulario reactivo real simplificado",
+          "language": "typescript",
+          "content": "readonly createForm = this.fb.nonNullable.group({\n  displayName: ['', [Validators.required, Validators.minLength(3)]],\n  type: this.fb.nonNullable.control<SellerType>('member'),\n  notes: ['']\n});"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Los formularios reactivos permiten separar tres niveles de error: formato, consistencia y negocio. Formato sería un número mal escrito; consistencia, una fecha final anterior a la inicial; negocio, impedir desactivar un vendedor con décimos asignados. No todos los errores deben resolverse en el mismo lugar. Mantener esa taxonomía evita formularios inflados y servicios que confían ciegamente en la interfaz."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Intenta crear un vendedor con un nombre demasiado corto. El botón permanece deshabilitado. Corrige el valor, envía y comprueba que el vendedor aparece en la tabla."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "Reactive Forms",
+      "validación"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 14,
+    "demo": "forms"
+  },
+  {
+    "id": "lesson-15",
+    "slug": "json-httpclient",
+    "title": "Datos JSON y HttpClient",
+    "description": "Carga de recursos locales, operaciones asíncronas, errores y evolución futura hacia API.",
+    "level": "intermedio",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Comprender JSON como formato de datos.",
+      "Cargar recursos con HttpClient.",
+      "Distinguir assets locales de una API externa."
+    ],
+    "prerequisites": [
+      "Servicios e inyección"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "JSON es un formato textual de intercambio basado en objetos, arrays, strings, números, booleanos y null. HttpClient devuelve Observables para operaciones HTTP. En desarrollo Angular, también puede cargar recursos estáticos incluidos en el propio despliegue.",
+          "Un asset JSON no es una API: no admite operaciones remotas ni persistencia compartida. Sin embargo, es suficiente para semillas de demostración y contenido educativo. Si el proyecto evolucionara, se podría sustituir la carga por endpoints REST manteniendo la fachada del servicio."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "campaign.json contiene los parámetros de la campaña y sellers.json los vendedores ficticios. LotteryStoreService usa forkJoin para cargar ambos y después genera 60 series de 10 décimos. TutorialService carga lessons.json, donde reside el contenido de las veinte lecciones.",
+          "Si la carga falla, la interfaz muestra un error comprensible. No se depende de Internet ni de claves. La persistencia posterior se hace en LocalStorage y no sobrescribe los ficheros originales."
+        ],
+        "code": {
+          "title": "Carga de datos inicial",
+          "language": "typescript",
+          "content": "forkJoin({\n  campaign: this.http.get<Campaign>('assets/data/campaign.json'),\n  sellers: this.http.get<Seller[]>('assets/data/sellers.json')\n}).subscribe(({ campaign, sellers }) => {\n  this.stateSignal.set(seedDemonstrationState(campaign, sellers));\n});"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "HttpClient se ha incorporado aunque los datos sean locales porque representa fielmente cómo evolucionaría la aplicación hacia una API. La clave está en concentrar la carga en servicios. Si mañana cambia la fuente, las pantallas no deberían enterarse. Además, los datos de lecciones viven fuera de los componentes, lo que permite corregir contenido educativo sin tocar lógica de presentación."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Abre la demo y compara el objeto JSON de un vendedor con su representación en una lista. Después localiza el fichero en src/assets/data."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "JSON",
+      "HttpClient",
+      "assets"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/es/docs/Web"
+      }
+    ],
+    "order": 15,
+    "demo": "json"
+  },
+  {
+    "id": "lesson-16",
+    "slug": "persistencia-localstorage",
+    "title": "Persistencia con LocalStorage",
+    "description": "Serialización, recuperación de estado, limitaciones, privacidad y reinicio de la demostración.",
+    "level": "intermedio",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Guardar y recuperar estado en LocalStorage.",
+      "Comprender serialización JSON.",
+      "Reconocer limitaciones frente a una base de datos."
+    ],
+    "prerequisites": [
+      "Datos JSON y HttpClient"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "LocalStorage es un almacén clave-valor del navegador que conserva strings incluso al recargar. Para guardar objetos hay que serializarlos con JSON.stringify y recuperarlos con JSON.parse. Es local al navegador y al origen, síncrono, limitado en tamaño y no adecuado para datos sensibles.",
+          "No debe confundirse con una base de datos: no existe concurrencia, consultas complejas, integridad transaccional ni copia central. En este proyecto su uso es apropiado porque la persistencia es una demostración local y explícitamente ficticia."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "LotteryStoreService guarda el estado completo tras cada cambio. Al arrancar, intenta leerlo y lo valida con validateStateConsistency; si es inválido, vuelve a las semillas JSON. La acción de reinicio elimina cambios locales tras confirmación y restaura el estado inicial.",
+          "El tutorial también guarda el progreso de lecciones en otra clave separada. Así se muestran dos usos distintos: estado de aplicación y preferencia educativa."
+        ],
+        "code": {
+          "title": "Persistencia reactiva",
+          "language": "typescript",
+          "content": "effect(() => {\n  const state = this.stateSignal();\n  if (state) {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));\n  }\n});"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Persistir todo el estado simplifica la demo, pero tiene un coste: cualquier cambio de versión del modelo puede invalidar datos antiguos. Por eso la clave incluye v1 y la recuperación valida consistencia antes de aceptar el contenido. En una aplicación real convendría versionar migraciones. En esta actividad se opta por descartar datos inconsistentes y regenerar la demostración, una decisión segura porque no existe información real del usuario."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Modifica un texto en la demo o vende un décimo, recarga el navegador y comprueba que el estado persiste. Después usa el reinicio de demostración del panel."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "LocalStorage",
+      "persistencia"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/es/docs/Web"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 16,
+    "demo": "persistence"
+  },
+  {
+    "id": "lesson-17",
+    "slug": "responsive-accesibilidad",
+    "title": "Diseño responsive y accesibilidad",
+    "description": "Bootstrap, grid, breakpoints, contraste, foco, teclado y HTML semántico.",
+    "level": "intermedio",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Aplicar diseño responsive con Bootstrap y CSS.",
+      "Comprobar accesibilidad básica de formularios y navegación.",
+      "Evitar transmitir información solo mediante color."
+    ],
+    "prerequisites": [
+      "HTML y CSS básicos"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Responsive significa adaptar la presentación al espacio disponible. Bootstrap aporta grid, clases utilitarias y breakpoints; CSS propio controla identidad y casos específicos. En pantallas pequeñas las tablas necesitan contenedores con scroll horizontal y las tarjetas deben apilarse.",
+          "Accesibilidad implica HTML semántico, labels asociadas, foco visible, contraste suficiente, textos alternativos y navegación por teclado. Los estados de décimo usan color y texto simultáneamente, de modo que no dependen únicamente de la percepción cromática."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "La barra de navegación se convierte en menú desplegable bajo 992 px. Las tarjetas KPI usan columnas responsivas. Los formularios incluyen label for e ids. El sistema visual define outline dorado para foco y una paleta sobria con contraste alto.",
+          "Las comprobaciones manuales documentadas consideran 1440, 1024, 768 y 390 px. No se afirma conformidad WCAG completa porque no se ha realizado una auditoría especializada; se trata de medidas básicas verificables dentro del alcance académico."
+        ],
+        "code": {
+          "title": "Reglas responsive propias",
+          "language": "css",
+          "content": "@media (max-width: 991px) {\n  .main-nav { display: none; width: 100%; }\n  .main-nav.open { display: flex; flex-direction: column; }\n}"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "La accesibilidad no puede verificarse solo mirando la pantalla. Hay que navegar con teclado, revisar orden de foco, etiquetas y textos. Tampoco basta una herramienta automática, porque muchas comprobaciones son contextuales. En este proyecto se han aplicado prácticas básicas y se documentan límites. La ausencia de auditoría completa se reconoce explícitamente para no confundir buenas intenciones con conformidad formal."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Reduce la ventana del navegador o usa herramientas de desarrollo. Comprueba que el menú cambia, las tablas no rompen el layout y el foco se ve al tabular."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "responsive",
+      "Bootstrap",
+      "accesibilidad"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Bootstrap 5",
+        "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+      },
+      {
+        "label": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/es/docs/Web"
+      }
+    ],
+    "order": 17
+  },
+  {
+    "id": "lesson-18",
+    "slug": "testing-calidad",
+    "title": "Testing y calidad",
+    "description": "Pruebas unitarias de reglas críticas, casos de negocio, validación y automatización con Vitest.",
+    "level": "avanzado",
+    "estimatedMinutes": 40,
+    "objectives": [
+      "Comprender el valor de probar reglas de negocio.",
+      "Leer pruebas automatizadas reales.",
+      "Distinguir pruebas ejecutadas de validaciones manuales."
+    ],
+    "prerequisites": [
+      "TypeScript y servicios"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Una prueba unitaria ejecuta una unidad pequeña con entradas controladas y comprueba salidas. En este proyecto las reglas críticas están en funciones puras, por lo que pueden probarse sin levantar navegador ni framework. Esto reduce fragilidad y hace las pruebas rápidas.",
+          "Las pruebas de interfaz comprueban otra capa: renderizado, navegación y comportamiento visual. Son importantes, pero no sustituyen a las de negocio. La estrategia razonable es automatizar primero invariantes: diez fracciones por serie, no doble asignación, ventas coherentes y cálculos correctos."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "tests/lottery-engine.spec.ts verifica generación, identificadores, asignación, doble asignación, venta, reversión, devolución, reasignación, bloqueos, importes, porcentajes, persistencia conceptual y reset. Vitest se ha elegido por rapidez y compatibilidad con TypeScript.",
+          "TEST_REPORT.md distingue pruebas automatizadas ejecutadas y comprobaciones manuales. No se declara una cobertura total que no existe. Las capturas y el build aportan evidencias complementarias."
+        ],
+        "code": {
+          "title": "Ejemplo de expectativa",
+          "language": "typescript",
+          "content": "it('bloquea la venta de un décimo no asignado', () => {\n  const result = sellTicket(state, state.tickets[0].id);\n  expect(result.ok).toBe(false);\n});"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Una suite útil no se mide solo por número de pruebas, sino por riesgo cubierto. Las reglas elegidas protegen invariantes cuyo fallo corrompería datos: doble asignación, ventas sin asignación o importes incoherentes. Probar que un título contiene un texto tiene menos valor en este contexto. Esta priorización explica la estructura de la suite y ayuda a decidir qué probar primero cuando el tiempo es limitado."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Ejecuta npm test y observa los casos. Después modifica mentalmente una regla —por ejemplo permitir vender sin asignar— y piensa qué prueba debería fallar."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "testing",
+      "Vitest",
+      "calidad"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de TypeScript",
+        "url": "https://www.typescriptlang.org/docs/"
+      }
+    ],
+    "order": 18
+  },
+  {
+    "id": "lesson-19",
+    "slug": "compilacion-despliegue",
+    "title": "Compilación y preparación del despliegue",
+    "description": "Build de producción, assets estáticos, base href, GitHub Pages y verificación posterior sin publicar.",
+    "level": "avanzado",
+    "estimatedMinutes": 35,
+    "objectives": [
+      "Diferenciar ejecución de desarrollo y build de producción.",
+      "Comprender base href en hosting de subruta.",
+      "Preparar una publicación posterior en GitHub Pages."
+    ],
+    "prerequisites": [
+      "Instalación y routing"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "ng serve compila en memoria y recarga durante desarrollo. ng build genera ficheros estáticos optimizados, minificados y con hash en dist. Ese resultado puede servirse en un hosting estático, pero no incluye servidor ni backend.",
+          "GitHub Pages suele publicar proyectos bajo https://usuario.github.io/repositorio/. Si los recursos se referencian como absolutos desde la raíz, fallarían. Por eso hay que configurar correctamente base href o usar una estrategia de routing compatible. No se debe inventar la URL hasta que exista el repositorio."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "El proyecto no se publica durante esta fase por restricciones explícitas. DEPLOYMENT.md explica los pasos exactos posteriores y utiliza marcadores GITHUB_REPOSITORY_URL_PENDING y GITHUB_PAGES_URL_PENDING. El README documenta npm run build y la ubicación de salida.",
+          "Las rutas internas dependen del servidor que sirva index.html. GitHub Pages no ofrece reescrituras completas como un servidor SPA, por lo que la configuración final puede requerir hash routing o copia del index como 404.html. La decisión queda documentada para el siguiente asistente."
+        ],
+        "code": {
+          "title": "Build y posible base href",
+          "language": "bash",
+          "content": "npm run build\n# Ejemplo posterior, sustituyendo el nombre real del repositorio:\n# ng build --base-href /NOMBRE-DEL-REPOSITORIO/"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "Publicar no termina cuando los archivos se copian. Hay que comprobar rutas, recursos, caché, base href y comportamiento tras recargar páginas internas. Los hashes de los archivos ayudan a invalidar cachés, pero el index.html suele requerir una política distinta. Como el despliegue no se ejecuta en esta fase, la documentación distingue lo verificado localmente de lo que el siguiente asistente deberá comprobar en GitHub Pages."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Ejecuta npm run build y comprueba que existe dist/san-juan-loteria-angular. No subas ese directorio como código fuente; es un artefacto reproducible."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "build",
+      "GitHub Pages",
+      "despliegue"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de GitHub Pages",
+        "url": "https://docs.github.com/es/pages"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      }
+    ],
+    "order": 19
+  },
+  {
+    "id": "lesson-20",
+    "slug": "conclusiones",
+    "title": "Conclusiones",
+    "description": "Objetivos alcanzados, ventajas, limitaciones, comparación con alternativas y evolución futura.",
+    "level": "avanzado",
+    "estimatedMinutes": 30,
+    "objectives": [
+      "Evaluar críticamente el aprendizaje realizado.",
+      "Comparar Angular con alternativas de manera razonada.",
+      "Identificar mejoras y evolución hacia backend."
+    ],
+    "prerequisites": [
+      "Todos los capítulos anteriores"
+    ],
+    "sections": [
+      {
+        "heading": "Explicación conceptual",
+        "body": [
+          "Angular ha permitido construir una SPA mantenible con componentes, rutas, formularios, estado reactivo, servicios y tooling integrado. Su principal ventaja en este caso es la coherencia arquitectónica: cada problema tiene una solución oficial clara. Su coste es una curva inicial mayor que la de librerías centradas solo en la vista.",
+          "React habría ofrecido flexibilidad y un ecosistema enorme, pero exigiría elegir router, formularios y estrategia de estado. Vue habría sido más progresivo y cercano en sintaxis, aunque con menos convenciones integradas. Flutter Web no encajaría tan bien porque la actividad se centra en tecnologías web estándar."
+        ]
+      },
+      {
+        "heading": "Aplicación al proyecto San Juan",
+        "body": [
+          "La aplicación San Juan demuestra una evolución completa: instalación, Hello World, dominio, componentes, reactividad, formularios, datos, persistencia, calidad y empaquetado. Las limitaciones son reales: no hay autenticación, concurrencia, API, base de datos ni transacciones económicas; tampoco se pretende simular una operación comercial real.",
+          "Una evolución natural añadiría backend con autenticación, autorización por roles, persistencia central, auditoría y sincronización. Antes de eso convendría validar el tutorial con usuarios reales, revisar accesibilidad con herramientas especializadas y ejecutar pruebas end-to-end en un pipeline."
+        ],
+        "code": {
+          "title": "Mapa final de aprendizaje",
+          "language": "typescript",
+          "content": "// Problema real -> modelo TypeScript -> servicios -> estado reactivo\n// -> componentes reutilizables -> formularios -> persistencia\n// -> pruebas -> build estático -> posible publicación"
+        }
+      },
+      {
+        "heading": "Profundización guiada",
+        "body": [
+          "La comparación entre frameworks debe evitar tópicos. La mejor herramienta depende del equipo, el problema, el mantenimiento y el ecosistema. En esta actividad Angular ofrece una experiencia completa y explicable de principio a fin. Eso no convierte otras opciones en incorrectas. La conclusión transferible es aprender a justificar decisiones con criterios: productividad, convenciones, tipado, pruebas, comunidad, despliegue y coste de aprendizaje."
+        ]
+      },
+      {
+        "heading": "Resultado esperado y comprobación",
+        "body": [
+          "Al finalizar debes poder explicar no solo cómo está hecho el proyecto, sino por qué está hecho así y qué no resuelve. Esa capacidad crítica es el aprendizaje más importante."
+        ],
+        "list": [
+          "Ejecutar la aplicación y observar la pantalla o demostración relacionada.",
+          "Comparar el fragmento explicado con el fichero real indicado en el texto.",
+          "Modificar un dato controlado y comprobar qué parte de la interfaz reacciona."
+        ]
+      }
+    ],
+    "relatedFeatures": [
+      "conclusiones",
+      "comparación",
+      "mejoras"
+    ],
+    "references": [
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de Angular",
+        "url": "https://angular.dev/"
+      },
+      {
+        "label": "Documentación oficial de TypeScript",
+        "url": "https://www.typescriptlang.org/docs/"
+      }
+    ],
+    "order": 20
+  }
+]

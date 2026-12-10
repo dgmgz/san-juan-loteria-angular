@@ -1,0 +1,21 @@
+SMOKE_ENGINE_OK tickets=600 criticalRules=passed
+
+Comprobación ejecutada durante la creación del paquete transpilando únicamente lottery.models.ts y lottery-engine.ts con el compilador TypeScript disponible en el entorno de edición. No requirió dependencias npm ni Angular. Validó de forma independiente:
+
+- 60 series y 600 décimos.
+- Identificadores únicos.
+- Consistencia inicial.
+- Bloqueo de venta sin asignación.
+- Asignación correcta.
+- Bloqueo de doble asignación.
+- Bloqueo de vendedor inactivo.
+- Venta correcta.
+- Importes 23/20/3 euros para un décimo vendido.
+- Porcentaje redondeado de campaña.
+- Bloqueo de reasignación de vendido.
+- Reversión.
+- Devolución.
+- Reasignación de devuelto.
+- Serialización/deserialización JSON consistente.
+
+Esta evidencia no sustituye a npm test, npm run build ni pruebas de interfaz.
