@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — Entrega y publicación
+
+- Publicado el repositorio bajo la cuenta `dgmgz` con autoría de David Gómez-Monedero González.
+- Desplegada y verificada la aplicación en GitHub Pages mediante Node 22 y GitHub Actions.
+- Generadas la memoria editable DOCX y su versión PDF A4 de nueve páginas.
+- Revisadas visualmente todas las páginas y comprobada la ausencia de marcadores pendientes.
+
 ## 1.1.0 — Validación funcional y preparación de entrega
 
 - Verificados todos los flujos de gestión, persistencia e historial en navegador.

@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-Antes de entregar conviene repetir la validación con Node 22 LTS, indicado en `.nvmrc`. Consulta `TEST_REPORT.md`, `QA_REPORT.md` y `KNOWN_ISSUES.md`.
+El workflow publicado repite la compilación con Node 22 LTS, indicado en `.nvmrc`. Consulta `TEST_REPORT.md`, `QA_REPORT.md` y `KNOWN_ISSUES.md`.
 
 ## Tecnologías
 
@@ -31,7 +31,7 @@ Antes de entregar conviene repetir la validación con Node 22 LTS, indicado en `
 - Zone.js `~0.15.0`.
 - Vitest `4.1.12` para pruebas de reglas de negocio.
 
-Las versiones finales instaladas deben confirmarse después de generar `package-lock.json`.
+Las versiones instaladas están fijadas en `package-lock.json`.
 
 ## Prerrequisitos
 
@@ -76,13 +76,13 @@ dist/san-juan-loteria-angular/
 
 El build se ha generado y verificado localmente; `dist/` no se versiona.
 
-## Pruebas previstas
+## Pruebas
 
 ```bash
 npm test
 ```
 
-El script ejecuta Vitest sobre `tests/lottery-engine.spec.ts`. Las pruebas cubren reglas críticas del dominio, pero **no han podido ejecutarse en el entorno de creación** por la ausencia de dependencias. El estado real se documenta en `TEST_REPORT.md` y `PROJECT_STATUS.json`.
+El script ejecuta Vitest sobre `tests/lottery-engine.spec.ts`. Las 20 pruebas de reglas críticas del dominio se ejecutaron correctamente. El detalle se documenta en `TEST_REPORT.md` y `PROJECT_STATUS.json`.
 
 ## Estructura principal
 
@@ -145,14 +145,14 @@ El archivo `src/assets/branding/logo-provisional.svg` es una identidad tipográf
 4. Actualizar texto alternativo si cambia el contenido.
 5. Verificar que no se usa ningún escudo oficial sin autorización.
 
-## Publicación posterior
+## Publicación
 
 Repositorio y aplicación:
 
 - <https://github.com/dgmgz/san-juan-loteria-angular>
 - <https://dgmgz.github.io/san-juan-loteria-angular/>
 
-Consulta `DEPLOYMENT.md` para los pasos de publicación posterior en GitHub Pages.
+La rama `main` se despliega automáticamente con GitHub Actions. Consulta `DEPLOYMENT.md` para reproducir o mantener la publicación.
 
 ## Documentación incluida
 
@@ -167,7 +167,9 @@ Consulta `DEPLOYMENT.md` para los pasos de publicación posterior en GitHub Page
 - `HANDOVER.md`
 - `PROJECT_STATUS.json`
 - `docs/academic/memoria-academica.md`
+- `docs/academic/memoria-academica.docx`
+- `docs/academic/memoria-academica.pdf`
 
 ## Uso de inteligencia artificial
 
-El proyecto ha sido generado parcialmente con asistencia de IA conforme a las instrucciones de la actividad. La declaración transparente y las validaciones pendientes se encuentran en `AI_USAGE.md` y en el borrador de memoria académica.
+El proyecto ha sido generado parcialmente con asistencia de IA conforme a las instrucciones de la actividad. La declaración transparente, el alcance de la revisión humana y las verificaciones realizadas se encuentran en `AI_USAGE.md` y en la memoria académica.

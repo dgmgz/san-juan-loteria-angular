@@ -29,15 +29,12 @@
     "npmAudit": "49 findings after compatible remediation: 2 low, 29 moderate, 15 high, 3 critical; Angular major migration required for remaining fixes"
   },
   "pending": [
-    "repeat_final_verification_on_node_22_lts",
     "automated_wcag_audit",
     "end_to_end_tests",
-    "real_screenshots",
-    "dependency_security_remediation",
-    "repository_publication_with_user_authorization",
-    "academic_memory_personalization_and_final_pdf"
+    "angular_major_upgrade_for_remaining_dependency_security_findings"
   ],
   "repositoryUrl": "https://github.com/dgmgz/san-juan-loteria-angular",
   "githubPagesUrl": "https://dgmgz.github.io/san-juan-loteria-angular/",
-  "deploymentStatus": "repository_authorized; pages_workflow_prepared"
+  "deploymentStatus": "deployed_and_verified",
+  "academicMemoryStatus": "docx_and_nine_page_a4_pdf_rendered_and_visually_verified"
 }
