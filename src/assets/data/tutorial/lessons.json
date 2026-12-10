@@ -1323,13 +1323,13 @@
       {
         "heading": "Aplicación al proyecto San Juan",
         "body": [
-          "El proyecto no se publica durante esta fase por restricciones explícitas. DEPLOYMENT.md explica los pasos exactos posteriores y utiliza marcadores GITHUB_REPOSITORY_URL_PENDING y GITHUB_PAGES_URL_PENDING. El README documenta npm run build y la ubicación de salida.",
+          "El repositorio público y la aplicación publicada se enlazan desde README.md. DEPLOYMENT.md explica el workflow de GitHub Pages, mientras que el README documenta npm run build y la ubicación de salida.",
           "Las rutas internas dependen del servidor que sirva index.html. GitHub Pages no ofrece reescrituras completas como un servidor SPA, por lo que la configuración final puede requerir hash routing o copia del index como 404.html. La decisión queda documentada para el siguiente asistente."
         ],
         "code": {
           "title": "Build y posible base href",
           "language": "bash",
-          "content": "npm run build\n# Ejemplo posterior, sustituyendo el nombre real del repositorio:\n# ng build --base-href /NOMBRE-DEL-REPOSITORIO/"
+          "content": "npm run build\n# Build usado para GitHub Pages:\nng build --base-href /san-juan-loteria-angular/"
         }
       },
       {

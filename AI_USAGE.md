@@ -66,7 +66,7 @@ El estudiante debe revisar antes de la entrega:
 - Ejecución local de instalación, pruebas y build.
 - Corrección de errores encontrados.
 - Redacción personal de conclusiones.
-- Nombre, fecha y URLs definitivas.
+- Lectura personal final de la memoria y confirmación de comprensión.
 - Capturas definitivas.
 - Cumplimiento de normas académicas de UNIR.
 - Autorización y sustitución del logotipo provisional.

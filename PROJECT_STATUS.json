@@ -37,7 +37,7 @@
     "repository_publication_with_user_authorization",
     "academic_memory_personalization_and_final_pdf"
   ],
-  "repositoryUrl": "GITHUB_REPOSITORY_URL_PENDING",
-  "githubPagesUrl": "GITHUB_PAGES_URL_PENDING",
-  "deploymentStatus": "not_deployed_by_requirement"
+  "repositoryUrl": "https://github.com/dgmgz/san-juan-loteria-angular",
+  "githubPagesUrl": "https://dgmgz.github.io/san-juan-loteria-angular/",
+  "deploymentStatus": "repository_authorized; pages_workflow_prepared"
 }

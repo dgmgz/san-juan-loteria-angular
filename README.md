@@ -147,10 +147,10 @@ El archivo `src/assets/branding/logo-provisional.svg` es una identidad tipográf
 
 ## Publicación posterior
 
-No se ha publicado el proyecto ni se han creado repositorios remotos. Las URL pendientes usan los marcadores:
+Repositorio y aplicación:
 
-- `GITHUB_REPOSITORY_URL_PENDING`
-- `GITHUB_PAGES_URL_PENDING`
+- <https://github.com/dgmgz/san-juan-loteria-angular>
+- <https://dgmgz.github.io/san-juan-loteria-angular/>
 
 Consulta `DEPLOYMENT.md` para los pasos de publicación posterior en GitHub Pages.
 

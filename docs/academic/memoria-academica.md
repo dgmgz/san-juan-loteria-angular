@@ -14,13 +14,13 @@
 
 **Universidad:** Universidad Internacional de La Rioja (UNIR)
 
-**Estudiante:** `[NOMBRE_Y_APELLIDOS_PENDING]`
+**Estudiante:** David Gómez-Monedero González
 
 **Fecha:** `[FECHA_DEFINITIVA_PENDING]`
 
-**Repositorio:** `GITHUB_REPOSITORY_URL_PENDING`
+**Repositorio:** https://github.com/dgmgz/san-juan-loteria-angular
 
-**Aplicación publicada:** `GITHUB_PAGES_URL_PENDING`
+**Aplicación publicada:** https://dgmgz.github.io/san-juan-loteria-angular/
 
 ---
 
@@ -185,8 +185,8 @@ El resultado está verificado localmente como aplicación y tutorial. Quedan la 
 
 ### Enlaces finales pendientes
 
-- Repositorio: `GITHUB_REPOSITORY_URL_PENDING`
-- Aplicación: `GITHUB_PAGES_URL_PENDING`
+- Repositorio: https://github.com/dgmgz/san-juan-loteria-angular
+- Aplicación: https://dgmgz.github.io/san-juan-loteria-angular/
 
 ### Capturas definitivas
 
@@ -194,4 +194,4 @@ El resultado está verificado localmente como aplicación y tutorial. Quedan la 
 
 ### Validación personal del estudiante
 
-`[VALIDACION_PERSONAL_DEL_ESTUDIANTE_PENDING]`
+Antes de entregar, el estudiante debe realizar una última lectura personal para confirmar que la memoria refleja su comprensión y criterio académico.

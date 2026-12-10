@@ -15,6 +15,6 @@
 | P1-04 | P1 | Añadir E2E de rutas y flujos esenciales | Pendiente | pruebas automatizadas | P0-06 |
 | P1-05 | P1 | Preparar hash routing/workflow de GitHub Pages | Completado | `app.config.ts`, workflow, build subruta | Despliegue requiere aprobación |
 | P1-06 | P1 | Generar capturas reales y actualizar documentación | Completado | 14 PNG en `docs/screenshots/` | — |
-| P1-07 | P1 | Revisar memoria editable y trazabilidad final | Pendiente | Markdown actualizado | Nombre/URLs pendientes |
-| PUB-01 | P1 | Crear remoto y desplegar | Requiere aprobación | URL real | Cuenta, visibilidad y permiso |
-| MEM-01 | P1 | PDF definitivo ≤10 páginas | Bloqueado | — | Nombre, URLs, reflexión y logo opcional |
+| P1-07 | P1 | Revisar memoria editable y trazabilidad final | En progreso | Markdown, DOCX y PDF | Verificación final tras despliegue |
+| PUB-01 | P1 | Crear remoto y desplegar | En progreso | Cuenta `dgmgz` y URLs autorizadas | Verificar workflow |
+| MEM-01 | P1 | PDF definitivo ≤10 páginas | En progreso | Nombre y URLs incorporados | Render e inspección final |

@@ -4,10 +4,10 @@
 
 El proyecto **no ha sido publicado** y no existe remoto. Está preparado con hash routing y `.github/workflows/pages.yml`; el build bajo `/san-juan-loteria-angular/` se verificó localmente.
 
-Marcadores pendientes:
+URLs autorizadas:
 
-- `GITHUB_REPOSITORY_URL_PENDING`
-- `GITHUB_PAGES_URL_PENDING`
+- <https://github.com/dgmgz/san-juan-loteria-angular>
+- <https://dgmgz.github.io/san-juan-loteria-angular/>
 
 ## Prerrequisitos antes de publicar
 
@@ -50,13 +50,13 @@ No se debe asumir que este nombre esté disponible ni hardcodear un usuario conc
 GitHub Pages sirve proyectos de usuario u organización habitualmente bajo una subruta:
 
 ```text
-https://USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/
+https://dgmgz.github.io/san-juan-loteria-angular/
 ```
 
 La aplicación Angular debe generarse con un base href acorde. Ejemplo posterior:
 
 ```bash
-ng build --configuration production --base-href /NOMBRE-DEL-REPOSITORIO/
+ng build --configuration production --base-href /san-juan-loteria-angular/
 ```
 
 Angular Router usa `withHashLocation()`. GitHub Pages puede recargar cualquier pantalla porque la ruta queda después de `#` y el servidor solo recibe la URL raíz.
@@ -72,7 +72,7 @@ git init
 git add .
 git commit -m "Proyecto académico San Juan Angular"
 git branch -M main
-git remote add origin GITHUB_REPOSITORY_URL_PENDING
+git remote add origin https://github.com/dgmgz/san-juan-loteria-angular.git
 git push -u origin main
 ```
 
